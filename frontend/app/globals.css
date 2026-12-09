@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f3fafc;
+  --ink: #0b1f2a;
+  --aqua: #1f8a8a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(43, 179, 168, 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(217, 199, 168, 0.25), transparent 55%),
+    linear-gradient(180deg, #eef8fb 0%, #f3fafc 40%, #e8f4f7 100%);
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(43, 179, 168, 0.35);
+}

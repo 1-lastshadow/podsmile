@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sonic
+      POSTGRES_PASSWORD: sonic_dev_only_change_me
+      POSTGRES_DB: sonic_cod
+    ports:
+      - "5432:5432"
+    volumes:
+      - sonic_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sonic -d sonic_cod"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql+asyncpg://sonic:sonic_dev_only_change_me@postgres:5432/sonic_cod
+      FRONTEND_ORIGIN: http://localhost:3000
+      ADMIN_API_KEY: change_me_to_a_long_random_string
+      CORS_EXTRA_ORIGINS: ""
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+        NEXT_PUBLIC_BRAND: "{{BRAND}}"
+        NEXT_PUBLIC_DOMAIN: "{{DOMAIN}}"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_BRAND: "{{BRAND}}"
+      NEXT_PUBLIC_DOMAIN: "{{DOMAIN}}"
+      ADMIN_API_KEY: change_me_to_a_long_random_string
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  sonic_pg:
