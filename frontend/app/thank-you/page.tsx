@@ -19,7 +19,10 @@ export default async function ThankYouPage({ searchParams }: Props) {
         <h1 className="animate-rise mt-3 font-display text-4xl text-ink md:text-5xl">
           Thank you
         </h1>
-        <p className="animate-rise mt-4 text-ink-soft" style={{ animationDelay: "80ms" }}>
+        <p
+          className="animate-rise mt-4 text-ink-soft"
+          style={{ animationDelay: "80ms" }}
+        >
           {brand} will confirm your COD order by phone. {market.shippingNote}.
         </p>
         {code ? (

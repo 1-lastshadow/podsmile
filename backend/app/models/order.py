@@ -38,10 +38,12 @@ class Order(Base):
     product_sku: Mapped[str] = mapped_column(String(64), index=True)
     product_name: Mapped[str] = mapped_column(String(160))
     quantity: Mapped[int] = mapped_column(Integer, default=1)
-    unit_price_kwd: Mapped[Decimal] = mapped_column(Numeric(10, 3))
-    shipping_kwd: Mapped[Decimal] = mapped_column(Numeric(10, 3), default=Decimal("0.000"))
-    total_kwd: Mapped[Decimal] = mapped_column(Numeric(10, 3))
-    currency: Mapped[str] = mapped_column(String(3), default="KWD")
+    unit_price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    shipping_fee: Mapped[Decimal] = mapped_column(
+        Numeric(10, 2), default=Decimal("0.00")
+    )
+    total_amount: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    currency: Mapped[str] = mapped_column(String(3), default="AED")
     payment_method: Mapped[str] = mapped_column(String(16), default="cod")
 
     status: Mapped[OrderStatus] = mapped_column(

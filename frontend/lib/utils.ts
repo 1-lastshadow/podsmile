@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatKwd(amount: number | string): string {
+export function formatAed(amount: number | string): string {
   const n = typeof amount === "string" ? Number(amount) : amount;
-  return `${n.toFixed(3)} KWD`;
+  return `AED ${n.toFixed(2)}`;
 }

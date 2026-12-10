@@ -10,7 +10,7 @@ type Props = {
   currency?: string;
 };
 
-export function TrackViewContent({ name, sku, value, currency = "KWD" }: Props) {
+export function TrackViewContent({ name, sku, value, currency = "AED" }: Props) {
   useEffect(() => {
     trackViewContent({
       content_name: name,

@@ -16,15 +16,15 @@ from app.services.phone import normalize_gcc_phone
 
 def _public_code() -> str:
     alphabet = string.ascii_uppercase + string.digits
-    return "SC" + "".join(secrets.choice(alphabet) for _ in range(8))
+    return "IA" + "".join(secrets.choice(alphabet) for _ in range(8))
 
 
 async def create_order(db: AsyncSession, payload: OrderCreate) -> Order:
     phone = normalize_gcc_phone(payload.phone)
     product = get_product(payload.product_sku)
 
-    unit = Decimal(product.price_kwd)
-    shipping = Decimal("0.000")
+    unit = Decimal(product.price_aed)
+    shipping = Decimal("0.00")
     total = (unit * payload.quantity) + shipping
 
     review_flag: str | None = None
@@ -51,10 +51,10 @@ async def create_order(db: AsyncSession, payload: OrderCreate) -> Order:
         product_sku=product.sku,
         product_name=product.name,
         quantity=payload.quantity,
-        unit_price_kwd=unit,
-        shipping_kwd=shipping,
-        total_kwd=total,
-        currency="KWD",
+        unit_price=unit,
+        shipping_fee=shipping,
+        total_amount=total,
+        currency="AED",
         payment_method="cod",
         status=OrderStatus.new,
         review_flag=review_flag,

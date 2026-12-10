@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { adminListOrders, adminUpdateOrder, type Order } from "@/lib/api";
 import { brand } from "@/lib/config";
-import { formatKwd } from "@/lib/utils";
+import { formatAed } from "@/lib/utils";
 
 const STATUSES = [
   "new",
@@ -101,7 +101,7 @@ export default function AdminPage() {
                   {o.governorate}, {o.area} — {o.address_line}
                 </p>
                 <p className="mt-1 text-sm text-ink-soft">
-                  {o.product_name} × {o.quantity} · {formatKwd(o.total_kwd)}
+                  {o.product_name} × {o.quantity} · {formatAed(o.total_amount)}
                 </p>
               </div>
               <select

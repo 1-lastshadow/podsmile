@@ -1,78 +1,53 @@
-# Deploy on EasyPanel (dual GitHub mirror)
+# Deploy on EasyPanel — Iasoonic
 
-This monorepo ships two services. On EasyPanel, deploy **frontend** and **backend** as separate apps from the same repo (different root directories / Dockerfiles), plus a managed Postgres.
+Monorepo: deploy **frontend** + **backend** as separate apps from `1-lastshadow/podsmile` (or your deploy remote), plus Postgres.
 
-## Dual GitHub mirror
+## Domains
 
-1. Create two remotes if you keep a private working remote and a deploy remote:
-   - `origin` — primary working remote
-   - `deploy` — EasyPanel-linked GitHub repo (or the same repo EasyPanel watches)
-2. Push both after verified changes:
-   ```bash
-   git push origin HEAD
-   git push deploy HEAD
-   ```
-3. EasyPanel should watch the deploy remote’s default branch only.
-
-Never commit real `.env` files. Set secrets in EasyPanel → Environment.
-
-## Services checklist
-
-### Postgres
-
-- Create a Postgres service; copy its internal URL into backend `DATABASE_URL` (async driver: `postgresql+asyncpg://...`).
-
-### Backend (`backend/`)
-
-| Setting | Value |
+| Service | Domain |
 |---|---|
-| Root / Dockerfile | `backend/` · `backend/Dockerfile` |
-| Port | `8000` |
-| Domain | `api.{{DOMAIN}}` |
-| Health | `GET /health` |
+| Frontend | `www.iasoonic.com` (+ redirect apex `iasoonic.com`) |
+| Backend | `api.iasoonic.com` |
 
-Required env:
+## Source
 
-- `DATABASE_URL`
-- `FRONTEND_ORIGIN=https://{{DOMAIN}}`
-- `ADMIN_API_KEY` (long random)
-- `CORS_EXTRA_ORIGINS=` (optional comma list)
+- GitHub: `1-lastshadow/podsmile`
+- Branch: `main`
+- Backend **Build Path:** `/backend` · Dockerfile · port `8000`
+- Frontend **Build Path:** `/frontend` · Dockerfile · port `3000`
 
-Run migrations on deploy / start:
+## Backend env
 
-```bash
-alembic upgrade head
+```env
+DATABASE_URL=postgresql+asyncpg://USER:PASSWORD@HOST:5432/DB
+FRONTEND_ORIGIN=https://www.iasoonic.com
+CORS_EXTRA_ORIGINS=https://iasoonic.com
+ADMIN_API_KEY=long_random_secret
+META_PIXEL_ID=
+META_CAPI_TOKEN=
+TIKTOK_PIXEL_ID=
+TIKTOK_ACCESS_TOKEN=
 ```
 
-### Frontend (`frontend/`)
+Migrations run on container start (`alembic upgrade head`).
 
-| Setting | Value |
-|---|---|
-| Root / Dockerfile | `frontend/` · `frontend/Dockerfile` |
-| Port | `3000` |
-| Domain | `{{DOMAIN}}` |
+## Frontend env
 
-Required env:
+```env
+NEXT_PUBLIC_API_URL=https://api.iasoonic.com
+NEXT_PUBLIC_BRAND=Iasoonic
+NEXT_PUBLIC_DOMAIN=iasoonic.com
+NEXT_PUBLIC_META_PIXEL_ID=
+NEXT_PUBLIC_TIKTOK_PIXEL_ID=
+ADMIN_API_KEY=same_as_backend
+```
 
-- `NEXT_PUBLIC_API_URL=https://api.{{DOMAIN}}`
-- `NEXT_PUBLIC_BRAND={{BRAND}}`
-- `NEXT_PUBLIC_DOMAIN={{DOMAIN}}`
-- `NEXT_PUBLIC_META_PIXEL_ID=` (empty until live)
-- `NEXT_PUBLIC_TIKTOK_PIXEL_ID=` (empty until live)
-- `ADMIN_API_KEY` (same as backend — used by server-side admin proxy only; do not expose as `NEXT_PUBLIC_`)
+After env changes: **Force Rebuild** (especially frontend for `NEXT_PUBLIC_*`).
 
 ## Force Rebuild checklist
 
-Use when env or Docker layer cache looks stale:
-
-1. Confirm latest commit is on the branch EasyPanel watches.
-2. EasyPanel → service → **Force Rebuild** (not only Restart).
-3. Rebuild **backend** first; confirm `/health` and migrations.
-4. Rebuild **frontend** so `NEXT_PUBLIC_*` bake correctly.
-5. Hard-refresh the storefront; verify checkout posts to `api.{{DOMAIN}}`.
-6. Smoke-test admin with `X-Admin-Key`.
-7. Confirm CORS: browser console has no blocked origin errors from the real domain.
-
-## Post-launch pixels
-
-Leave pixel IDs empty in staging. Add Meta / TikTok IDs only on production after domain verification. Never copy pixel IDs from another brand.
+1. Latest commit on watched branch
+2. Rebuild backend → hit `/health`
+3. Rebuild frontend
+4. Smoke checkout on `www.iasoonic.com`
+5. Confirm CORS + admin key

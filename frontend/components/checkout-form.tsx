@@ -3,14 +3,14 @@
 import { FormEvent, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createOrder, type Product } from "@/lib/api";
-import { kuwaitGovernorates, market } from "@/lib/config";
+import { emirates, market } from "@/lib/config";
 import { normalizePhoneInput, phoneLooksPlausible } from "@/lib/phone";
 import {
   readUtm,
   trackInitiateCheckout,
   trackPurchase,
 } from "@/lib/tracking";
-import { cn, formatKwd } from "@/lib/utils";
+import { cn, formatAed } from "@/lib/utils";
 
 const fieldClass = cn(
   "w-full rounded-[0.9rem] border border-ink/10 bg-white/85 px-3.5 py-3 outline-none",
@@ -28,7 +28,7 @@ export function CheckoutForm({ product }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [phone, setPhone] = useState("");
 
-  const unit = Number(product.price_kwd);
+  const unit = Number(product.price_aed);
   const total = useMemo(() => unit * quantity, [unit, quantity]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -58,7 +58,7 @@ export function CheckoutForm({ product }: Props) {
     trackInitiateCheckout({
       content_ids: [product.sku],
       value: total,
-      currency: "KWD",
+      currency: "AED",
       quantity,
     });
 
@@ -67,7 +67,7 @@ export function CheckoutForm({ product }: Props) {
       const order = await createOrder(payload);
       trackPurchase({
         content_ids: [product.sku],
-        value: Number(order.total_kwd),
+        value: Number(order.total_amount),
         currency: order.currency,
         order_id: order.public_code,
       });
@@ -85,7 +85,7 @@ export function CheckoutForm({ product }: Props) {
           <p className="font-display text-2xl text-ink">{product.name}</p>
           <p className="mt-1 text-sm text-ink-mute">{product.tagline}</p>
         </div>
-        <p className="text-right font-semibold text-aqua-deep">{formatKwd(unit)}</p>
+        <p className="text-right font-semibold text-aqua-deep">{formatAed(unit)}</p>
       </div>
 
       <label className="block space-y-1.5">
@@ -107,19 +107,16 @@ export function CheckoutForm({ product }: Props) {
           required
           inputMode="tel"
           className={fieldClass}
-          placeholder="+965…"
+          placeholder="05xxxxxxxx or +971…"
         />
         <span className="text-xs text-ink-mute">{market.phoneHint}</span>
       </label>
 
       <div className="grid gap-4 md:grid-cols-2">
         <label className="block space-y-1.5">
-          <span className="text-sm font-medium text-ink-soft">Governorate</span>
-          <select name="governorate" required className={fieldClass} defaultValue="">
-            <option value="" disabled>
-              Select
-            </option>
-            {kuwaitGovernorates.map((g) => (
+          <span className="text-sm font-medium text-ink-soft">Emirate</span>
+          <select name="governorate" required className={fieldClass} defaultValue="Dubai">
+            {emirates.map((g) => (
               <option key={g} value={g}>
                 {g}
               </option>
@@ -133,7 +130,7 @@ export function CheckoutForm({ product }: Props) {
             required
             minLength={2}
             className={fieldClass}
-            placeholder="Area"
+            placeholder="e.g. Marina, JLT, Downtown"
           />
         </label>
       </div>
@@ -145,7 +142,7 @@ export function CheckoutForm({ product }: Props) {
           required
           minLength={5}
           className={fieldClass}
-          placeholder="Block, street, building, floor"
+          placeholder="Building, street, apartment"
         />
       </label>
 
@@ -155,7 +152,7 @@ export function CheckoutForm({ product }: Props) {
           name="notes"
           rows={3}
           className={cn(fieldClass, "resize-y")}
-          placeholder="Gate code, timing…"
+          placeholder="Gate code, preferred time…"
         />
       </label>
 
@@ -171,12 +168,12 @@ export function CheckoutForm({ product }: Props) {
         />
       </label>
 
-      <div className="rounded-2xl bg-foam-deep/80 px-4 py-3 text-sm text-ink-soft">
+      <div className="rounded-2xl bg-pearl-deep/80 px-4 py-3 text-sm text-ink-soft">
         <p>{market.shippingNote}</p>
         <p className="mt-1 font-medium text-ink">{market.paymentNote}</p>
         <p className="mt-3 flex items-center justify-between text-base">
           <span>Total due on delivery</span>
-          <span className="font-semibold text-aqua-deep">{formatKwd(total)}</span>
+          <span className="font-semibold text-aqua-deep">{formatAed(total)}</span>
         </p>
       </div>
 

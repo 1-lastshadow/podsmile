@@ -45,9 +45,9 @@ class OrderOut(BaseModel):
     product_sku: str
     product_name: str
     quantity: int
-    unit_price_kwd: Decimal
-    shipping_kwd: Decimal
-    total_kwd: Decimal
+    unit_price: Decimal
+    shipping_fee: Decimal
+    total_amount: Decimal
     currency: str
     payment_method: str
     status: OrderStatus
@@ -65,7 +65,7 @@ class OrderOut(BaseModel):
 
 class OrderCreated(BaseModel):
     public_code: str
-    total_kwd: Decimal
+    total_amount: Decimal
     currency: str
     payment_method: str
     status: OrderStatus
@@ -77,9 +77,9 @@ class ProductOut(BaseModel):
     name: str
     tagline: str
     description: str
-    price_kwd: Decimal
-    compare_at_kwd: Decimal | None = None
+    price_aed: Decimal
+    compare_at_aed: Decimal | None = None
     includes: list[str]
     shipping_note: str
-    currency: str = "KWD"
+    currency: str = "AED"
     in_stock: bool = True

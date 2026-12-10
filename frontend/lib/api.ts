@@ -5,8 +5,8 @@ export type Product = {
   name: string;
   tagline: string;
   description: string;
-  price_kwd: string;
-  compare_at_kwd: string | null;
+  price_aed: string;
+  compare_at_aed: string | null;
   includes: string[];
   shipping_note: string;
   currency: string;
@@ -30,7 +30,7 @@ export type OrderCreatePayload = {
 
 export type OrderCreated = {
   public_code: string;
-  total_kwd: string;
+  total_amount: string;
   currency: string;
   payment_method: string;
   status: string;
@@ -50,9 +50,9 @@ export type Order = {
   product_sku: string;
   product_name: string;
   quantity: number;
-  unit_price_kwd: string;
-  shipping_kwd: string;
-  total_kwd: string;
+  unit_price: string;
+  shipping_fee: string;
+  total_amount: string;
   currency: string;
   payment_method: string;
   status: string;
@@ -66,7 +66,9 @@ async function parseError(res: Response): Promise<string> {
     const data = await res.json();
     if (typeof data.detail === "string") return data.detail;
     if (Array.isArray(data.detail)) {
-      return data.detail.map((d: { msg?: string }) => d.msg || "Invalid").join(", ");
+      return data.detail
+        .map((d: { msg?: string }) => d.msg || "Invalid")
+        .join(", ");
     }
     return "Request failed";
   } catch {
@@ -75,7 +77,9 @@ async function parseError(res: Response): Promise<string> {
 }
 
 export async function fetchProducts(): Promise<Product[]> {
-  const res = await fetch(`${apiUrl}/catalog/products`, { next: { revalidate: 60 } });
+  const res = await fetch(`${apiUrl}/catalog/products`, {
+    next: { revalidate: 60 },
+  });
   if (!res.ok) throw new Error(await parseError(res));
   return res.json();
 }

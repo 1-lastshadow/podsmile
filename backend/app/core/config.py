@@ -9,8 +9,8 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+asyncpg://sonic:sonic_dev_only_change_me@localhost:5432/sonic_cod"
     )
-    frontend_origin: str = "http://localhost:3000"
-    cors_extra_origins: str = ""
+    frontend_origin: str = "https://www.iasoonic.com"
+    cors_extra_origins: str = "https://iasoonic.com,http://www.iasoonic.com,http://iasoonic.com"
     admin_api_key: str = "change_me_to_a_long_random_string"
 
     meta_capi_token: str = ""
@@ -18,10 +18,9 @@ class Settings(BaseSettings):
     tiktok_access_token: str = ""
     tiktok_pixel_id: str = ""
 
-    # Catalog / market defaults (not secrets)
-    market_code: str = "KW"
-    currency_code: str = "KWD"
-    currency_decimals: int = 3
+    market_code: str = "AE"
+    currency_code: str = "AED"
+    currency_decimals: int = 2
 
     @property
     def cors_origins(self) -> list[str]:
@@ -30,7 +29,6 @@ class Settings(BaseSettings):
             origins.extend(
                 o.strip() for o in self.cors_extra_origins.split(",") if o.strip()
             )
-        # Local Next.js defaults for developer convenience
         for local in ("http://localhost:3000", "http://127.0.0.1:3000"):
             if local not in origins:
                 origins.append(local)

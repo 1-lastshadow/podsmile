@@ -22,8 +22,8 @@ services:
     environment:
       DATABASE_URL: postgresql+asyncpg://sonic:sonic_dev_only_change_me@postgres:5432/sonic_cod
       FRONTEND_ORIGIN: http://localhost:3000
+      CORS_EXTRA_ORIGINS: "https://www.iasoonic.com,https://iasoonic.com"
       ADMIN_API_KEY: change_me_to_a_long_random_string
-      CORS_EXTRA_ORIGINS: ""
     ports:
       - "8000:8000"
     depends_on:
@@ -36,12 +36,12 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_API_URL: http://localhost:8000
-        NEXT_PUBLIC_BRAND: "{{BRAND}}"
-        NEXT_PUBLIC_DOMAIN: "{{DOMAIN}}"
+        NEXT_PUBLIC_BRAND: Iasoonic
+        NEXT_PUBLIC_DOMAIN: iasoonic.com
     environment:
       NEXT_PUBLIC_API_URL: http://localhost:8000
-      NEXT_PUBLIC_BRAND: "{{BRAND}}"
-      NEXT_PUBLIC_DOMAIN: "{{DOMAIN}}"
+      NEXT_PUBLIC_BRAND: Iasoonic
+      NEXT_PUBLIC_DOMAIN: iasoonic.com
       ADMIN_API_KEY: change_me_to_a_long_random_string
     ports:
       - "3000:3000"

@@ -24,16 +24,17 @@ export default async function CheckoutPage() {
       </div>
       <div className="mx-auto max-w-xl px-5 pb-20 pt-28 md:px-8">
         <p className="text-sm font-medium uppercase tracking-[0.18em] text-aqua">
-          COD checkout
+          UAE · COD checkout
         </p>
         <h1 className="mt-2 font-display text-4xl text-ink">{brand}</h1>
         <p className="mt-2 text-ink-mute">
-          Confirm your details — pay when your order arrives in Kuwait.
+          Confirm your Dubai / UAE details — pay when your order arrives.
         </p>
         <TrackViewContent
           name={product.name}
           sku={product.sku}
-          value={Number(product.price_kwd)}
+          value={Number(product.price_aed)}
+          currency="AED"
         />
         <div className="mt-10 rounded-[1.6rem] bg-white/70 p-5 shadow-lift backdrop-blur md:p-7">
           <CheckoutForm product={product} />

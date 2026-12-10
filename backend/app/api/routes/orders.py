@@ -15,7 +15,7 @@ async def create_order(
     order = await order_service.create_order(db, payload)
     return OrderCreated(
         public_code=order.public_code,
-        total_kwd=order.total_kwd,
+        total_amount=order.total_amount,
         currency=order.currency,
         payment_method=order.payment_method,
         status=order.status,

@@ -10,46 +10,48 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#0B1F2A",
-          soft: "#1A3A4A",
-          mute: "#4A6674",
+          DEFAULT: "#10241F",
+          soft: "#1E3A33",
+          mute: "#5B736C",
         },
-        foam: {
-          DEFAULT: "#F3FAFC",
-          deep: "#E4F2F6",
+        pearl: {
+          DEFAULT: "#F7F4EF",
+          deep: "#EDE7DE",
         },
         aqua: {
-          DEFAULT: "#1F8A8A",
-          bright: "#2BB3A8",
-          deep: "#146666",
+          DEFAULT: "#0F7A6E",
+          bright: "#1AA897",
+          deep: "#0A5A51",
         },
-        sand: "#D9C7A8",
+        sand: "#C9B498",
+        gold: "#B08D57",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        lift: "0 18px 50px rgba(11, 31, 42, 0.12)",
+        lift: "0 22px 60px rgba(16, 36, 31, 0.14)",
+        soft: "0 10px 30px rgba(16, 36, 31, 0.08)",
       },
       keyframes: {
         rise: {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
+          "0%": { opacity: "0", transform: "translateY(18px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        ripple: {
-          "0%": { transform: "scale(0.92)", opacity: "0.55" },
-          "100%": { transform: "scale(1.15)", opacity: "0" },
+        drift: {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-10px)" },
         },
-        floaty: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-8px)" },
+        shimmer: {
+          "0%": { backgroundPosition: "0% 50%" },
+          "100%": { backgroundPosition: "100% 50%" },
         },
       },
       animation: {
-        rise: "rise 0.7s ease-out both",
-        ripple: "ripple 2.8s ease-out infinite",
-        floaty: "floaty 5s ease-in-out infinite",
+        rise: "rise 0.75s ease-out both",
+        drift: "drift 6s ease-in-out infinite",
+        shimmer: "shimmer 8s ease infinite",
       },
     },
   },

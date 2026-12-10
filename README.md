@@ -1,11 +1,11 @@
-# {{BRAND}} — COD storefront (hero gadget)
+# Iasoonic — COD storefront (UAE / Dubai)
 
-Independent Cash-on-Delivery storefront + API for an ultrasonic retainer / aligner / night-guard cleaner pod and tablet refills.
+Ultrasonic cleaner pod for aligners, retainers, and night guards.
 
-**Market (v1):** GCC — Kuwait primary · **KWD** · phones KW / AE / SA  
-See [docs/00-scope.md](docs/00-scope.md). Deploy notes: [docs/deploy-easypanel.md](docs/deploy-easypanel.md).
+**Market:** UAE · Dubai primary · **AED** · phones AE (+971) · also KW / SA  
+**Domains:** `www.iasoonic.com` · API `api.iasoonic.com`
 
-Replace `{{BRAND}}` and `{{DOMAIN}}` before launch. Do not import code, env, pixels, or copy from any other brand.
+See [docs/00-scope.md](docs/00-scope.md) · Deploy: [docs/deploy-easypanel.md](docs/deploy-easypanel.md)
 
 ## Monorepo
 
@@ -15,7 +15,7 @@ Replace `{{BRAND}}` and `{{DOMAIN}}` before launch. Do not import code, env, pix
 | `backend/` | FastAPI, Postgres, SQLAlchemy async, Alembic |
 | `docker-compose.yml` | Local Postgres + both services |
 
-## Quick start (local)
+## Quick start
 
 ```bash
 cp .env.example .env
@@ -24,34 +24,13 @@ docker compose up --build
 
 - Storefront: http://localhost:3000  
 - API docs: http://localhost:8000/docs  
-- Health: http://localhost:8000/health  
 
-Admin calls need header `X-Admin-Key` matching `ADMIN_API_KEY`.
+Admin: header `X-Admin-Key` = `ADMIN_API_KEY`.
 
-### Backend only (dev)
+## EasyPanel env (prod)
 
-```bash
-cd backend
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-alembic upgrade head
-uvicorn app.main:app --reload --port 8000
-```
+**Backend:** `DATABASE_URL`, `FRONTEND_ORIGIN=https://www.iasoonic.com`, `CORS_EXTRA_ORIGINS=https://iasoonic.com`, `ADMIN_API_KEY`, optional Meta/TikTok server tokens.
 
-### Frontend only (dev)
+**Frontend:** `NEXT_PUBLIC_API_URL=https://api.iasoonic.com`, `NEXT_PUBLIC_BRAND=Iasoonic`, `NEXT_PUBLIC_DOMAIN=iasoonic.com`, pixel IDs (empty until launch), `ADMIN_API_KEY`.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-## Placeholders
-
-| Token | Use |
-|---|---|
-| `{{BRAND}}` | Public brand name (`NEXT_PUBLIC_BRAND`) |
-| `{{DOMAIN}}` | Apex domain; API at `api.{{DOMAIN}}` |
-
-Env templates live in [`.env.example`](.env.example) plus per-app examples under `frontend/.env.example` and `backend/.env.example`.
+Force Rebuild frontend after any `NEXT_PUBLIC_*` change.

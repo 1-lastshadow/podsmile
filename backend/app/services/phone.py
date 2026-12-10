@@ -1,4 +1,4 @@
-"""GCC phone normalization for KW / AE / SA (COD market v1)."""
+"""GCC phone normalization — UAE primary (Dubai store), plus KW / SA."""
 
 from __future__ import annotations
 
@@ -16,11 +16,10 @@ class PhoneResult:
     region: str
 
 
-# National length after country code digits
 _RULES: dict[str, tuple[str, int]] = {
-    "965": ("KW", 8),  # Kuwait mobile typically 8 digits
-    "971": ("AE", 9),  # UAE: 9 digits after 971 (e.g. 5xxxxxxxx)
-    "966": ("SA", 9),  # KSA: 9 digits after 966 (e.g. 5xxxxxxxx)
+    "971": ("AE", 9),
+    "965": ("KW", 8),
+    "966": ("SA", 9),
 }
 
 
@@ -36,11 +35,9 @@ def normalize_gcc_phone(raw: str) -> PhoneResult:
             detail="Phone number is required",
         )
 
-    # 00 international prefix
     if digits.startswith("00"):
         digits = digits[2:]
 
-    # Already has country code
     for cc, (region, length) in _RULES.items():
         if digits.startswith(cc) and len(digits) == len(cc) + length:
             national = digits[len(cc) :]
@@ -51,31 +48,22 @@ def normalize_gcc_phone(raw: str) -> PhoneResult:
                 )
             return PhoneResult(e164=f"+{digits}", region=region)
 
-    # Leading 0 national format — default assumption: Kuwait if 8 digits after 0,
-    # else try AE/SA 9-digit mobiles.
-    if digits.startswith("0"):
-        national = digits[1:]
-        if len(national) == 8:
-            return PhoneResult(e164=f"+965{national}", region="KW")
-        if len(national) == 9 and national.startswith("5"):
-            # Ambiguous AE vs SA without explicit code — require country code
-            raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail="For UAE/KSA numbers include country code (+971 / +966)",
-            )
+    # UAE national with leading 0: 05xxxxxxxx
+    if digits.startswith("0") and len(digits) == 10 and digits[1] == "5":
+        return PhoneResult(e164=f"+971{digits[1:]}", region="AE")
 
-    # Bare Kuwait national (8 digits)
+    # Bare UAE mobile (9 digits starting with 5) — Dubai default
+    if len(digits) == 9 and digits.startswith("5"):
+        return PhoneResult(e164=f"+971{digits}", region="AE")
+
+    # Bare Kuwait national
     if len(digits) == 8:
         return PhoneResult(e164=f"+965{digits}", region="KW")
 
-    # Bare 9-digit mobile without CC — reject with guidance
-    if len(digits) == 9 and digits.startswith("5"):
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="Include country code: +965 (KW), +971 (AE), or +966 (SA)",
-        )
+    if digits.startswith("0") and len(digits) == 9:
+        return PhoneResult(e164=f"+965{digits[1:]}", region="KW")
 
     raise HTTPException(
         status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-        detail="Use a valid Kuwait (+965), UAE (+971), or KSA (+966) mobile number",
+        detail="Use a valid UAE (+971), Kuwait (+965), or KSA (+966) mobile number",
     )

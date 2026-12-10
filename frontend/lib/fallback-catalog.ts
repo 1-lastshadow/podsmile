@@ -3,19 +3,20 @@ import { market } from "@/lib/config";
 
 export const fallbackHeroProduct: Product = {
   sku: "ULTRA-POD-KIT",
-  name: "Ultrasonic Cleaner Pod Kit",
-  tagline: "Deep-clean retainers, aligners, and night guards in minutes.",
+  name: "Iasoonic Ultrasonic Pod Kit",
+  tagline:
+    "Clinical-grade clean for aligners, retainers, and night guards — made for Dubai routines.",
   description:
-    "Compact ultrasonic cleaning pod with a starter pack of cleaning tablets.",
-  price_kwd: "14.900",
-  compare_at_kwd: "19.900",
+    "Compact 42,000 Hz ultrasonic cleaner with stainless tank and starter cleaning tablets.",
+  price_aed: "249.00",
+  compare_at_aed: "349.00",
   includes: [
-    "1× ultrasonic cleaner pod",
+    "1× Iasoonic ultrasonic cleaner pod",
     "30× cleaning tablets (starter)",
-    "USB charging cable",
-    "Quick-start guide",
+    "USB power cable",
+    "Quick-start guide (EN)",
   ],
   shipping_note: market.shippingNote,
-  currency: "KWD",
+  currency: "AED",
   in_stock: true,
 };

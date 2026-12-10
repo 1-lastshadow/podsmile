@@ -17,9 +17,17 @@ const sans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: `${brand} · Ultrasonic Cleaner Pod`,
+  title: `${brand} · Ultrasonic Aligner & Retainer Cleaner | Dubai`,
   description:
-    "Ultrasonic cleaner pod for retainers, aligners, and night guards. Cash on delivery in Kuwait.",
+    "Iasoonic ultrasonic pod for clear aligners, retainers, and night guards. Free UAE delivery. Cash on delivery in Dubai and across the Emirates.",
+  metadataBase: new URL("https://www.iasoonic.com"),
+  openGraph: {
+    title: `${brand} · Ultrasonic Cleaner Pod`,
+    description: "Deep-clean aligners and retainers. COD across the UAE.",
+    url: "https://www.iasoonic.com",
+    siteName: brand,
+    type: "website",
+  },
 };
 
 export default function RootLayout({

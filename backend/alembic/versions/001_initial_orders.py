@@ -44,9 +44,9 @@ def upgrade() -> None:
         sa.Column("product_sku", sa.String(length=64), nullable=False),
         sa.Column("product_name", sa.String(length=160), nullable=False),
         sa.Column("quantity", sa.Integer(), nullable=False),
-        sa.Column("unit_price_kwd", sa.Numeric(10, 3), nullable=False),
-        sa.Column("shipping_kwd", sa.Numeric(10, 3), nullable=False),
-        sa.Column("total_kwd", sa.Numeric(10, 3), nullable=False),
+        sa.Column("unit_price", sa.Numeric(10, 2), nullable=False),
+        sa.Column("shipping_fee", sa.Numeric(10, 2), nullable=False),
+        sa.Column("total_amount", sa.Numeric(10, 2), nullable=False),
         sa.Column("currency", sa.String(length=3), nullable=False),
         sa.Column("payment_method", sa.String(length=16), nullable=False),
         sa.Column(
