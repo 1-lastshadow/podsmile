@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next";
 import { CartDrawer } from "@/components/cart-drawer";
+import { CheckoutModal } from "@/components/checkout-modal";
 import { PixelScripts } from "@/components/pixel-scripts";
 import { Providers } from "@/components/providers";
 import "./globals.css";
@@ -47,6 +48,7 @@ export default function RootLayout({
           <PixelScripts />
           {children}
           <CartDrawer />
+          <CheckoutModal />
         </Providers>
       </body>
     </html>

@@ -19,12 +19,12 @@ const config: Config = {
           deep: "#EDE7DE",
         },
         aqua: {
-          DEFAULT: "#0F7A6E",
-          bright: "#1AA897",
-          deep: "#0A5A51",
+          DEFAULT: "#0D8F7F",
+          bright: "#2DD4BF",
+          deep: "#0A6B5E",
         },
         sand: "#C9B498",
-        gold: "#B08D57",
+        gold: "#D4A84B",
       },
       fontFamily: {
         display: ["Fraunces", "Georgia", "serif"],
@@ -47,11 +47,16 @@ const config: Config = {
           "0%": { backgroundPosition: "0% 50%" },
           "100%": { backgroundPosition: "100% 50%" },
         },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
       },
       animation: {
         rise: "rise 0.75s ease-out both",
         drift: "drift 6s ease-in-out infinite",
         shimmer: "shimmer 8s ease infinite",
+        "fade-in": "fade-in 0.25s ease-out both",
       },
     },
   },

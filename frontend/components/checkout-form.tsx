@@ -2,8 +2,9 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createOrder, type Product } from "@/lib/api";
-import { emirates, market } from "@/lib/config";
+import { createOrder } from "@/lib/api";
+import { useCart, type CartItem } from "@/lib/cart";
+import { useI18n } from "@/lib/i18n";
 import { normalizePhoneInput, phoneLooksPlausible } from "@/lib/phone";
 import {
   readUtm,
@@ -13,65 +14,130 @@ import {
 import { cn, formatAed } from "@/lib/utils";
 
 const fieldClass = cn(
-  "w-full rounded-[0.9rem] border border-ink/10 bg-white/85 px-3.5 py-3 outline-none",
-  "focus:border-aqua/60 focus:ring-4 focus:ring-aqua-bright/20"
+  "w-full rounded-xl border border-ink/12 bg-white px-3.5 py-3 text-ink outline-none transition",
+  "placeholder:text-ink-mute/60 focus:border-aqua focus:ring-4 focus:ring-aqua/15"
 );
 
+const EMIRATES = [
+  "Dubai",
+  "Abu Dhabi",
+  "Sharjah",
+  "Ajman",
+  "Ras Al Khaimah",
+  "Fujairah",
+  "Umm Al Quwain",
+];
+
+function guessEmirate(city: string): string {
+  const c = city.toLowerCase();
+  for (const e of EMIRATES) {
+    if (c.includes(e.toLowerCase())) return e;
+  }
+  if (c.includes("دبي") || c.includes("dubai")) return "Dubai";
+  if (c.includes("أبوظبي") || c.includes("ابوظبي") || c.includes("abu")) return "Abu Dhabi";
+  if (c.includes("الشارقة") || c.includes("sharjah")) return "Sharjah";
+  return "Dubai";
+}
+
 type Props = {
-  product: Product;
+  items?: CartItem[];
+  onSuccess?: () => void;
+  compact?: boolean;
 };
 
-export function CheckoutForm({ product }: Props) {
+export function CheckoutForm({ items: itemsProp, onSuccess, compact }: Props) {
   const router = useRouter();
-  const [quantity, setQuantity] = useState(1);
+  const { t } = useI18n();
+  const cart = useCart();
+  const items = itemsProp ?? cart.items;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [phone, setPhone] = useState("");
 
-  const unit = Number(product.price_aed);
-  const total = useMemo(() => unit * quantity, [unit, quantity]);
+  const total = useMemo(
+    () => items.reduce((s, i) => s + i.price * i.quantity, 0),
+    [items]
+  );
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
 
-    if (!phoneLooksPlausible(phone)) {
-      setError(`Enter a valid mobile (${market.phoneHint})`);
+    if (items.length === 0) {
+      setError(t("cartEmpty"));
+      return;
+    }
+
+    const digits = phone.replace(/\D/g, "");
+    const phoneFull =
+      digits.startsWith("971")
+        ? `+${digits}`
+        : digits.startsWith("0")
+          ? `+971${digits.slice(1)}`
+          : `+971${digits}`;
+
+    if (!phoneLooksPlausible(phoneFull) && !phoneLooksPlausible(phone)) {
+      setError(t("mobileHint"));
       return;
     }
 
     const form = new FormData(e.currentTarget);
-    const payload = {
-      customer_name: String(form.get("customer_name") || "").trim(),
-      phone,
-      governorate: String(form.get("governorate") || ""),
-      area: String(form.get("area") || "").trim(),
-      address_line: String(form.get("address_line") || "").trim(),
-      notes: String(form.get("notes") || "").trim() || undefined,
-      product_sku: product.sku,
-      quantity,
-      landing_path:
-        typeof window !== "undefined" ? window.location.pathname : "/",
-      ...readUtm(),
-    };
+    const first = String(form.get("first_name") || "").trim();
+    const last = String(form.get("last_name") || "").trim();
+    const city = String(form.get("city") || "").trim();
+    const customerName = [first, last].filter(Boolean).join(" ");
+    const emirate = guessEmirate(city);
+    const utm = readUtm();
+    const landing =
+      typeof window !== "undefined" ? window.location.pathname : "/";
 
     trackInitiateCheckout({
-      content_ids: [product.sku],
+      content_ids: items.map((i) => i.sku),
       value: total,
       currency: "AED",
-      quantity,
+      quantity: items.reduce((s, i) => s + i.quantity, 0),
     });
 
     setBusy(true);
     try {
-      const order = await createOrder(payload);
+      let lastCode = "";
+      let lastTotal = total;
+      let lastCurrency = "AED";
+
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        const extras =
+          items.length > 1
+            ? `Cart: ${items.map((x) => `${x.name}×${x.quantity}`).join(", ")}`
+            : undefined;
+        const order = await createOrder({
+          customer_name: customerName,
+          phone: phoneFull,
+          governorate: emirate,
+          area: city,
+          address_line: city,
+          notes: extras,
+          product_sku: item.sku.replace(/-WHITE$|-BLUE$/, "") || item.sku,
+          quantity: item.quantity,
+          landing_path: landing,
+          ...utm,
+        });
+        lastCode = order.public_code;
+        lastTotal = Number(order.total_amount);
+        lastCurrency = order.currency;
+      }
+
       trackPurchase({
-        content_ids: [product.sku],
-        value: Number(order.total_amount),
-        currency: order.currency,
-        order_id: order.public_code,
+        content_ids: items.map((i) => i.sku),
+        value: lastTotal,
+        currency: lastCurrency,
+        order_id: lastCode,
       });
-      router.push(`/thank-you?code=${encodeURIComponent(order.public_code)}`);
+
+      cart.clear();
+      cart.setCheckoutOpen(false);
+      onSuccess?.();
+      router.push(`/thank-you?code=${encodeURIComponent(lastCode)}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not place order");
       setBusy(false);
@@ -79,103 +145,82 @@ export function CheckoutForm({ product }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
-      <div className="flex items-end justify-between gap-4 border-b border-ink/10 pb-4">
-        <div>
-          <p className="font-display text-2xl text-ink">{product.name}</p>
-          <p className="mt-1 text-sm text-ink-mute">{product.tagline}</p>
+    <form onSubmit={onSubmit} className="space-y-4">
+      {/* Order summary — Menan style */}
+      <div className="rounded-2xl bg-pearl-deep/70 px-4 py-3 text-sm">
+        {items.map((item) => (
+          <div key={item.sku} className="flex justify-between gap-3 py-1">
+            <span className="text-ink-soft">
+              {item.name}
+              {item.color ? ` · ${item.color}` : ""} · {item.quantity}×
+            </span>
+            <span className="shrink-0 font-medium text-ink">
+              {formatAed(item.price * item.quantity)}
+            </span>
+          </div>
+        ))}
+        <div className="mt-2 flex justify-between border-t border-ink/10 pt-2 text-ink-mute">
+          <span>{t("delivery")}</span>
+          <span className="font-medium text-aqua">{t("free")}</span>
         </div>
-        <p className="text-right font-semibold text-aqua-deep">{formatAed(unit)}</p>
+        <div className="mt-1 flex justify-between text-base font-semibold">
+          <span>{t("total")}</span>
+          <span className="text-aqua-deep">{formatAed(total)}</span>
+        </div>
       </div>
 
-      <label className="block space-y-1.5">
-        <span className="text-sm font-medium text-ink-soft">Full name</span>
-        <input
-          name="customer_name"
-          required
-          minLength={2}
-          className={fieldClass}
-          placeholder="Your name"
-        />
-      </label>
-
-      <label className="block space-y-1.5">
-        <span className="text-sm font-medium text-ink-soft">Mobile phone</span>
-        <input
-          value={phone}
-          onChange={(e) => setPhone(normalizePhoneInput(e.target.value))}
-          required
-          inputMode="tel"
-          className={fieldClass}
-          placeholder="05xxxxxxxx or +971…"
-        />
-        <span className="text-xs text-ink-mute">{market.phoneHint}</span>
-      </label>
-
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         <label className="block space-y-1.5">
-          <span className="text-sm font-medium text-ink-soft">Emirate</span>
-          <select name="governorate" required className={fieldClass} defaultValue="Dubai">
-            {emirates.map((g) => (
-              <option key={g} value={g}>
-                {g}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block space-y-1.5">
-          <span className="text-sm font-medium text-ink-soft">Area</span>
+          <span className="text-sm font-medium text-ink-soft">{t("firstName")}</span>
           <input
-            name="area"
+            name="first_name"
             required
             minLength={2}
+            autoComplete="given-name"
             className={fieldClass}
-            placeholder="e.g. Marina, JLT, Downtown"
           />
+        </label>
+        <label className="block space-y-1.5">
+          <span className="text-sm font-medium text-ink-soft">{t("lastName")}</span>
+          <input name="last_name" autoComplete="family-name" className={fieldClass} />
         </label>
       </div>
 
       <label className="block space-y-1.5">
-        <span className="text-sm font-medium text-ink-soft">Address</span>
+        <span className="text-sm font-medium text-ink-soft">{t("cityArea")}</span>
         <input
-          name="address_line"
+          name="city"
           required
-          minLength={5}
+          minLength={2}
+          autoComplete="address-level2"
           className={fieldClass}
-          placeholder="Building, street, apartment"
+          placeholder={t("cityPlaceholder")}
         />
       </label>
 
       <label className="block space-y-1.5">
-        <span className="text-sm font-medium text-ink-soft">Notes (optional)</span>
-        <textarea
-          name="notes"
-          rows={3}
-          className={cn(fieldClass, "resize-y")}
-          placeholder="Gate code, preferred time…"
-        />
+        <span className="text-sm font-medium text-ink-soft">
+          {t("mobileNumber")} <span className="text-aqua">*</span>
+        </span>
+        <div className="flex gap-2">
+          <span className="flex items-center rounded-xl border border-ink/12 bg-pearl-deep/50 px-3 text-sm font-medium text-ink-soft">
+            +971
+          </span>
+          <input
+            value={phone}
+            onChange={(e) => setPhone(normalizePhoneInput(e.target.value))}
+            required
+            inputMode="tel"
+            autoComplete="tel"
+            className={fieldClass}
+            placeholder={t("mobilePlaceholder")}
+          />
+        </div>
+        <span className="text-xs text-ink-mute">{t("mobileHint")}</span>
       </label>
 
-      <label className="flex items-center justify-between gap-4">
-        <span className="text-sm font-medium text-ink-soft">Quantity</span>
-        <input
-          type="number"
-          min={1}
-          max={10}
-          value={quantity}
-          onChange={(e) => setQuantity(Number(e.target.value) || 1)}
-          className={cn(fieldClass, "w-24 text-center")}
-        />
-      </label>
-
-      <div className="rounded-2xl bg-pearl-deep/80 px-4 py-3 text-sm text-ink-soft">
-        <p>{market.shippingNote}</p>
-        <p className="mt-1 font-medium text-ink">{market.paymentNote}</p>
-        <p className="mt-3 flex items-center justify-between text-base">
-          <span>Total due on delivery</span>
-          <span className="font-semibold text-aqua-deep">{formatAed(total)}</span>
-        </p>
-      </div>
+      <p className="text-xs leading-relaxed text-ink-mute">{t("callConfirm")}</p>
+      <p className="text-xs leading-relaxed text-ink-mute">{t("agreeTerms")}</p>
 
       {error ? (
         <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
@@ -183,11 +228,20 @@ export function CheckoutForm({ product }: Props) {
 
       <button
         type="submit"
-        disabled={busy}
-        className="w-full rounded-2xl bg-aqua px-5 py-3.5 text-base font-semibold text-white transition hover:bg-aqua-deep disabled:opacity-60"
+        disabled={busy || items.length === 0}
+        className={cn(
+          "w-full rounded-2xl bg-aqua py-3.5 text-base font-bold text-white shadow-lg shadow-aqua/25 transition",
+          "hover:bg-aqua-deep hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60"
+        )}
       >
-        {busy ? "Placing order…" : "Place COD order"}
+        {busy ? t("placingOrder") : t("placeOrder")}
       </button>
+
+      {!compact ? (
+        <p className="text-center text-sm font-medium text-ink-mute">{t("noCardCod")}</p>
+      ) : (
+        <p className="text-center text-xs font-medium text-ink-mute">{t("noCardCod")}</p>
+      )}
     </form>
   );
 }

@@ -25,6 +25,9 @@ type CartCtx = {
   total: number;
   open: boolean;
   setOpen: (v: boolean) => void;
+  checkoutOpen: boolean;
+  setCheckoutOpen: (v: boolean) => void;
+  openCheckout: () => void;
   addItem: (item: Omit<CartItem, "quantity"> & { quantity?: number }) => void;
   updateQty: (sku: string, quantity: number) => void;
   removeItem: (sku: string) => void;
@@ -32,11 +35,12 @@ type CartCtx = {
 };
 
 const Ctx = createContext<CartCtx | null>(null);
-const KEY = "Podsmile_cart_v1";
+const KEY = "podsmile_cart_v1";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [open, setOpen] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -86,6 +90,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clear = useCallback(() => setItems([]), []);
 
+  const openCheckout = useCallback(() => {
+    setOpen(false);
+    setCheckoutOpen(true);
+  }, []);
+
   const value = useMemo<CartCtx>(() => {
     const count = items.reduce((s, i) => s + i.quantity, 0);
     const total = items.reduce((s, i) => s + i.price * i.quantity, 0);
@@ -95,12 +104,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
       total,
       open,
       setOpen,
+      checkoutOpen,
+      setCheckoutOpen,
+      openCheckout,
       addItem,
       updateQty,
       removeItem,
       clear,
     };
-  }, [items, open, addItem, updateQty, removeItem, clear]);
+  }, [items, open, checkoutOpen, openCheckout, addItem, updateQty, removeItem, clear]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

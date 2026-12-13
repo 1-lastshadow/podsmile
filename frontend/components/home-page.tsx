@@ -99,7 +99,7 @@ const REVIEWS = [
 
 export function HomePage() {
   const { t, locale } = useI18n();
-  const { addItem } = useCart();
+  const { addItem, openCheckout } = useCart();
   const cleans = locale === "ar" ? CLEANS_AR : CLEANS_EN;
 
   function addKit() {
@@ -112,64 +112,91 @@ export function HomePage() {
     });
   }
 
+  function buyKitCod() {
+    addKit();
+    openCheckout();
+  }
+
   return (
     <main className="pb-24 md:pb-0">
       {/* HERO */}
-      <section className="relative min-h-[100svh] overflow-hidden bg-ink">
+      <section className="relative min-h-[100svh] overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src="/images/pod-hero.webp"
             alt=""
             fill
             priority
-            className="object-cover object-[center_30%] opacity-90"
+            className="object-cover object-[center_30%] scale-105 opacity-95"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-pearl via-pearl/88 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-pearl via-transparent to-pearl/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f4faf8] via-[#f4faf8]/92 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#eef4f1] via-transparent to-[#f4faf8]/60" />
         </div>
         <SiteHeader />
-        <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:justify-center md:px-8 md:pb-24">
-          <div className="max-w-xl animate-rise">
+        <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-10 px-5 pb-20 pt-28 md:grid-cols-2 md:px-8 md:pb-24">
+          <div className="max-w-xl reveal">
             <div className="mb-4 flex items-center gap-3">
               <Image
                 src="/brand/mark.webp"
                 alt="Podsmile"
                 width={48}
                 height={48}
-                className="h-12 w-12 rounded-full object-cover shadow-soft"
+                className="h-12 w-12 rounded-full object-cover shadow-soft ring-2 ring-aqua/20"
               />
               <p className="font-display text-4xl font-semibold text-ink sm:text-5xl md:text-6xl">
                 {t("brand")}
               </p>
             </div>
-            <h1 className="mt-2 text-lg text-ink-soft sm:text-xl">{t("heroTitle")}</h1>
-            <p className="mt-3 text-sm text-ink-mute">{t("heroSub")}</p>
-            <p className="mt-5 flex flex-wrap items-baseline gap-3">
-              <span className="text-2xl font-semibold text-aqua-deep">{formatAed(PRICE)}</span>
+            <h1 className="mt-2 text-lg text-ink-soft sm:text-xl reveal reveal-delay-1">
+              {t("heroTitle")}
+            </h1>
+            <p className="mt-3 text-sm text-ink-mute reveal reveal-delay-2">{t("heroSub")}</p>
+            <p className="mt-5 flex flex-wrap items-baseline gap-3 reveal reveal-delay-2">
+              <span className="text-3xl font-bold text-aqua-deep">{formatAed(PRICE)}</span>
               <span className="text-sm text-ink-mute line-through">{formatAed(COMPARE)}</span>
+              <span className="rounded-full bg-aqua/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-aqua">
+                COD
+              </span>
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3 reveal reveal-delay-3">
               <button
                 type="button"
                 onClick={addKit}
-                className="rounded-full bg-aqua px-7 py-3.5 text-sm font-semibold text-white shadow-soft hover:bg-aqua-deep"
+                className="rounded-full bg-aqua px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-aqua/30 transition hover:scale-[1.03] hover:bg-aqua-deep active:scale-[0.98]"
               >
                 {t("addToCart")}
               </button>
               <Link
                 href="/product"
-                className="rounded-full border border-ink/15 bg-white/60 px-5 py-3.5 text-sm font-medium text-ink-soft backdrop-blur"
+                className="rounded-full border border-ink/15 bg-white/70 px-5 py-3.5 text-sm font-medium text-ink-soft backdrop-blur transition hover:border-aqua/40 hover:bg-white"
               >
                 {t("navProduct")}
               </Link>
+            </div>
+          </div>
+
+          {/* 3D product stage */}
+          <div className="product-stage relative mx-auto hidden w-full max-w-md md:block reveal reveal-delay-2">
+            <div className="product-glow absolute inset-8 rounded-full" />
+            <div className="pulse-ring relative mx-auto aspect-square w-[85%]">
+              <div className="product-stage-card animate-float-3d relative h-full w-full overflow-hidden rounded-[2rem] bg-white/40">
+                <Image
+                  src="/images/pod-white.webp"
+                  alt="Podsmile pod"
+                  fill
+                  className="object-cover"
+                  sizes="420px"
+                  priority
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Trust */}
-      <section className="border-y border-ink/8 bg-white/60">
+      <section className="border-y border-ink/8 bg-white/70 backdrop-blur-sm">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-2 md:grid-cols-4 md:px-8">
           {[
             [IconWave, t("trust1")],
@@ -179,8 +206,13 @@ export function HomePage() {
           ].map(([Icon, label], i) => {
             const I = Icon as typeof IconWave;
             return (
-              <div key={i} className="flex items-center gap-3 text-sm font-medium text-ink-soft">
-                <I className="text-aqua" />
+              <div
+                key={i}
+                className="flex items-center gap-3 rounded-2xl bg-aqua/5 px-3 py-2 text-sm font-medium text-ink-soft transition hover:bg-aqua/10"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-aqua shadow-soft">
+                  <I />
+                </span>
                 <span>{label as string}</span>
               </div>
             );
@@ -298,11 +330,11 @@ export function HomePage() {
       {/* Colors */}
       <section className="section-pad">
         <h2 className="font-display text-3xl text-ink md:text-4xl">{t("colorsTitle")}</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
           {[
             { name: t("colorWhite"), img: "/images/pod-white.webp", sku: "ULTRA-POD-KIT-WHITE" },
             { name: t("colorBlue"), img: "/images/pod-blue.webp", sku: "ULTRA-POD-KIT-BLUE" },
-          ].map((c) => (
+          ].map((c, i) => (
             <button
               key={c.sku}
               type="button"
@@ -315,14 +347,29 @@ export function HomePage() {
                   color: c.name,
                 })
               }
-              className="group overflow-hidden rounded-[1.6rem] bg-white/70 text-start shadow-soft transition hover:shadow-lift"
+              className="product-stage group text-start"
             >
-              <div className="relative aspect-square">
-                <Image src={c.img} alt={c.name} fill className="object-cover transition group-hover:scale-[1.02]" sizes="50vw" />
-              </div>
-              <div className="flex items-center justify-between px-5 py-4">
-                <span className="font-medium text-ink">{c.name}</span>
-                <span className="text-sm text-aqua-deep">{t("addToCart")}</span>
+              <div className="product-glow absolute inset-4 rounded-full opacity-70" />
+              <div
+                className={`product-stage-card relative overflow-hidden rounded-[1.6rem] bg-white/80 shadow-soft transition hover:shadow-lift ${
+                  i === 1 ? "[transform:rotateY(8deg)_rotateX(4deg)]" : ""
+                }`}
+              >
+                <div className="relative aspect-square">
+                  <Image
+                    src={c.img}
+                    alt={c.name}
+                    fill
+                    className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                    sizes="50vw"
+                  />
+                </div>
+                <div className="flex items-center justify-between px-5 py-4">
+                  <span className="font-medium text-ink">{c.name}</span>
+                  <span className="rounded-full bg-aqua/10 px-3 py-1 text-sm font-semibold text-aqua-deep">
+                    {t("addToCart")}
+                  </span>
+                </div>
               </div>
             </button>
           ))}
@@ -437,23 +484,26 @@ export function HomePage() {
 
       {/* Final CTA */}
       <section className="mx-auto max-w-6xl px-5 pb-24 md:px-8">
-        <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-aqua-deep to-ink px-8 py-12 text-pearl md:px-14 md:py-16">
-          <p className="font-display text-3xl md:text-5xl">{t("ctaTitle")}</p>
-          <p className="mt-4 max-w-lg text-pearl/80">{t("ctaBody")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-aqua-bright via-aqua-deep to-ink px-8 py-12 text-pearl shadow-lift md:px-14 md:py-16">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-aqua-bright/30 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 left-10 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
+          <p className="relative font-display text-3xl md:text-5xl">{t("ctaTitle")}</p>
+          <p className="relative mt-4 max-w-lg text-pearl/80">{t("ctaBody")}</p>
+          <div className="relative mt-8 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={addKit}
-              className="rounded-full bg-pearl px-7 py-3.5 text-sm font-semibold text-ink"
+              className="rounded-full bg-pearl px-7 py-3.5 text-sm font-semibold text-ink shadow-soft transition hover:scale-[1.03]"
             >
               {t("addToCart")} — {formatAed(PRICE)}
             </button>
-            <Link
-              href="/checkout"
-              className="rounded-full border border-pearl/30 px-6 py-3.5 text-sm font-semibold text-pearl"
+            <button
+              type="button"
+              onClick={buyKitCod}
+              className="rounded-full border border-pearl/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-pearl backdrop-blur transition hover:bg-white/20"
             >
               {t("buyCod")}
-            </Link>
+            </button>
           </div>
         </div>
       </section>

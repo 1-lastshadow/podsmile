@@ -3,9 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --bg: #f7f4ef;
-  --ink: #10241f;
-  --aqua: #0f7a6e;
+  --bg: #f2fbf8;
+  --ink: #0c1f1c;
+  --aqua: #0d8f7f;
+  --aqua-bright: #2dd4bf;
+  --gold: #d4a84b;
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-arabic: "Noto Sans Arabic", "DM Sans", system-ui, sans-serif;
@@ -18,14 +20,15 @@ html {
 body {
   color: var(--ink);
   background:
-    radial-gradient(1100px 520px at 85% -8%, rgba(26, 168, 151, 0.16), transparent 58%),
-    radial-gradient(900px 480px at -5% 12%, rgba(176, 141, 87, 0.14), transparent 55%),
-    linear-gradient(180deg, #fbf9f6 0%, #f7f4ef 45%, #efe9e0 100%);
+    radial-gradient(1200px 600px at 90% -10%, rgba(45, 212, 191, 0.28), transparent 55%),
+    radial-gradient(900px 500px at -10% 20%, rgba(212, 168, 75, 0.18), transparent 50%),
+    radial-gradient(700px 400px at 50% 100%, rgba(13, 143, 127, 0.12), transparent 60%),
+    linear-gradient(180deg, #f5fffc 0%, #eef9f5 40%, #e8f4ef 100%);
   min-height: 100vh;
 }
 
 ::selection {
-  background: rgba(26, 168, 151, 0.28);
+  background: rgba(20, 184, 166, 0.3);
 }
 
 .section-pad {
@@ -38,4 +41,133 @@ html[dir="rtl"] body {
 
 html[dir="rtl"] .font-display {
   font-family: var(--font-arabic), var(--font-display), serif;
+}
+
+/* 3D product stage */
+.product-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.product-stage-card {
+  transform: rotateY(-8deg) rotateX(4deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 25px 50px -12px rgba(12, 31, 28, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+}
+
+.product-stage:hover .product-stage-card {
+  transform: rotateY(0deg) rotateX(0deg) scale(1.02);
+}
+
+.product-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(20, 184, 166, 0.35) 0%,
+    rgba(20, 184, 166, 0.08) 40%,
+    transparent 70%
+  );
+  filter: blur(20px);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.reveal {
+  animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-delay-1 {
+  animation-delay: 0.12s;
+}
+.reveal-delay-2 {
+  animation-delay: 0.24s;
+}
+.reveal-delay-3 {
+  animation-delay: 0.36s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(-6deg);
+  }
+  50% {
+    transform: translateY(-14px) rotateY(6deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rise-fast {
+  animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-3d {
+  animation: float-y 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: 9999px;
+  border: 2px solid rgba(20, 184, 166, 0.35);
+  animation: pulse-ring 2.8s ease-out infinite;
 }

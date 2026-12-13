@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 
 export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const { t, toggleLocale } = useI18n();
-  const { count, setOpen } = useCart();
+  const { count, setOpen, openCheckout, items } = useCart();
 
   return (
     <header
@@ -68,12 +68,16 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
               </span>
             ) : null}
           </button>
-          <Link
-            href="/checkout"
-            className="hidden rounded-full bg-ink px-4 py-2 text-sm font-semibold text-pearl sm:inline-flex"
+          <button
+            type="button"
+            onClick={() => {
+              if (items.length > 0) openCheckout();
+              else setOpen(true);
+            }}
+            className="hidden rounded-full bg-gradient-to-r from-aqua-bright to-aqua-deep px-4 py-2 text-sm font-semibold text-white shadow-md shadow-aqua/25 sm:inline-flex"
           >
             {t("orderCod")}
-          </Link>
+          </button>
         </div>
       </div>
     </header>

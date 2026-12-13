@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   IconCheck,
@@ -146,7 +145,7 @@ function Accordion({
 
 export default function ProductPage() {
   const { t, locale } = useI18n();
-  const { addItem } = useCart();
+  const { addItem, openCheckout } = useCart();
   const [active, setActive] = useState(0);
   const [color, setColor] = useState<"white" | "blue">("white");
   const [qty, setQty] = useState(1);
@@ -180,22 +179,30 @@ export default function ProductPage() {
     }
   }
 
+  function buyNow() {
+    add();
+    openCheckout();
+  }
+
   return (
     <main className="min-h-[100svh] bg-[#fcfcfc] pb-24 md:pb-16">
       <SiteHeader solid />
 
       {/* BUY BOX */}
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-8 md:grid-cols-[1.2fr_1fr] md:px-8 md:py-12">
-        <div className="self-start md:sticky md:top-24">
-          <div className="relative aspect-square overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-sm">
-            <Image
-              src={active === 0 ? mainImage : GALLERY[active]}
-              alt="Podsmile pod"
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              priority
-            />
+        <div className="product-stage relative self-start md:sticky md:top-24">
+          <div className="product-glow absolute inset-6 rounded-full opacity-90" />
+          <div className="pulse-ring relative mx-auto w-full max-w-xl">
+            <div className="product-stage-card animate-float-3d relative aspect-square overflow-hidden rounded-3xl border border-white/60 bg-white shadow-lift">
+              <Image
+                src={active === 0 ? mainImage : GALLERY[active]}
+                alt="Podsmile pod"
+                fill
+                className="object-cover transition duration-500"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                priority
+              />
+            </div>
           </div>
           <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
             {GALLERY.map((src, i) => (
@@ -334,13 +341,13 @@ export default function ProductPage() {
             >
               {t("addToCart")}
             </button>
-            <Link
-              href="/checkout"
-              onClick={add}
-              className="flex w-full items-center justify-center rounded-full bg-aqua py-4 text-lg font-bold text-white shadow-lg shadow-aqua/30 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            <button
+              type="button"
+              onClick={buyNow}
+              className="flex w-full items-center justify-center rounded-full bg-gradient-to-r from-aqua-bright to-aqua-deep py-4 text-lg font-bold text-white shadow-lg shadow-aqua/40 transition-transform hover:scale-[1.02] active:scale-[0.98]"
             >
               {t("buyCod")}
-            </Link>
+            </button>
           </div>
 
           <div className="mt-8 grid grid-cols-3 gap-2 border-y border-ink/10 py-6">
@@ -656,24 +663,25 @@ export default function ProductPage() {
 
       {/* Final CTA */}
       <section className="mx-auto max-w-6xl px-5 pb-24 md:px-8">
-        <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-aqua-deep to-ink px-8 py-12 text-pearl md:px-14 md:py-16">
-          <p className="font-display text-3xl md:text-5xl">{t("ctaTitle")}</p>
-          <p className="mt-4 max-w-lg text-pearl/80">{t("ctaBody")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-aqua-bright via-aqua-deep to-ink px-8 py-12 text-pearl shadow-lift md:px-14 md:py-16">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-aqua-bright/30 blur-3xl" />
+          <p className="relative font-display text-3xl md:text-5xl">{t("ctaTitle")}</p>
+          <p className="relative mt-4 max-w-lg text-pearl/80">{t("ctaBody")}</p>
+          <div className="relative mt-8 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={add}
-              className="rounded-full bg-pearl px-7 py-3.5 text-sm font-semibold text-ink"
+              className="rounded-full bg-pearl px-7 py-3.5 text-sm font-semibold text-ink transition hover:scale-[1.03]"
             >
               {t("addToCart")} — {formatAed(PRICE)}
             </button>
-            <Link
-              href="/checkout"
-              onClick={add}
-              className="rounded-full border border-pearl/30 px-6 py-3.5 text-sm font-semibold text-pearl"
+            <button
+              type="button"
+              onClick={buyNow}
+              className="rounded-full border border-pearl/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-pearl backdrop-blur transition hover:bg-white/20"
             >
               {t("buyCod")}
-            </Link>
+            </button>
           </div>
         </div>
       </section>
