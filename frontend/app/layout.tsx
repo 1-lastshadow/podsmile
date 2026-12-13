@@ -10,8 +10,8 @@ export const metadata: Metadata = {
     "Iasoonic ultrasonic pod for clear aligners, retainers, and night guards. Free UAE delivery. Cash on delivery.",
   metadataBase: new URL("https://www.mypodsmile.com"),
   icons: {
-    icon: [{ url: "/icon.jpg", type: "image/jpeg" }],
-    apple: [{ url: "/icon.jpg" }],
+    icon: [{ url: "/icon.webp", type: "image/webp" }],
+    apple: [{ url: "/icon.webp" }],
   },
   openGraph: {
     title: "Iasoonic · Ultrasonic Cleaner Pod",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: "https://www.mypodsmile.com",
     siteName: "Iasoonic",
     type: "website",
-    images: [{ url: "/images/pod-white.jpg" }],
+    images: [{ url: "/images/pod-white.webp" }],
   },
 };
 

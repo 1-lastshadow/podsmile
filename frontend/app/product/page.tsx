@@ -10,12 +10,12 @@ import { useI18n } from "@/lib/i18n";
 import { formatAed } from "@/lib/utils";
 
 const GALLERY = [
-  "/images/pod-white.jpg",
-  "/images/pod-blue.jpg",
-  "/images/pod-tank.jpg",
-  "/images/step-drop.jpg",
-  "/images/lifestyle.jpg",
-  "/images/tablets.jpg",
+  "/images/pod-white.webp",
+  "/images/pod-blue.webp",
+  "/images/pod-tank.webp",
+  "/images/step-drop.webp",
+  "/images/lifestyle.webp",
+  "/images/tablets.webp",
 ];
 
 const PRICE = 249;
@@ -30,7 +30,7 @@ export default function ProductPage() {
 
   const colorLabel = color === "white" ? t("colorWhite") : t("colorBlue");
   const mainImage = useMemo(
-    () => (color === "white" ? "/images/pod-white.jpg" : "/images/pod-blue.jpg"),
+    () => (color === "white" ? "/images/pod-white.webp" : "/images/pod-blue.webp"),
     [color]
   );
 
@@ -99,8 +99,8 @@ export default function ProductPage() {
             <div className="mt-3 flex gap-3">
               {(
                 [
-                  ["white", t("colorWhite"), "/images/pod-white.jpg"],
-                  ["blue", t("colorBlue"), "/images/pod-blue.jpg"],
+                  ["white", t("colorWhite"), "/images/pod-white.webp"],
+                  ["blue", t("colorBlue"), "/images/pod-blue.webp"],
                 ] as const
               ).map(([id, label, img]) => (
                 <button
@@ -180,7 +180,7 @@ export default function ProductPage() {
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <VideoSlot />
             <div className="relative aspect-video overflow-hidden rounded-[1.25rem]">
-              <Image src="/images/step-drop.jpg" alt="" fill className="object-cover" sizes="50vw" />
+              <Image src="/images/step-drop.webp" alt="" fill className="object-cover" sizes="50vw" />
             </div>
           </div>
         </div>

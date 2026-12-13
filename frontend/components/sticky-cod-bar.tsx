@@ -31,7 +31,7 @@ export function StickyCodBar({ price, compareAt }: Props) {
                 sku: "ULTRA-POD-KIT-WHITE",
                 name: "Iasoonic Pod Kit",
                 price,
-                image: "/images/pod-white.jpg",
+                image: "/images/pod-white.webp",
               });
               setOpen(true);
             }}

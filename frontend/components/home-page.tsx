@@ -107,7 +107,7 @@ export function HomePage() {
       sku: "ULTRA-POD-KIT",
       name: "Iasoonic Ultrasonic Pod Kit",
       price: PRICE,
-      image: "/images/pod-white.jpg",
+      image: "/images/pod-white.webp",
       color: locale === "ar" ? t("colorWhite") : "Arctic White",
     });
   }
@@ -118,7 +118,7 @@ export function HomePage() {
       <section className="relative min-h-[100svh] overflow-hidden bg-ink">
         <div className="absolute inset-0">
           <Image
-            src="/images/pod-hero.jpg"
+            src="/images/pod-hero.webp"
             alt=""
             fill
             priority
@@ -133,7 +133,7 @@ export function HomePage() {
           <div className="max-w-xl animate-rise">
             <div className="mb-4 flex items-center gap-3">
               <Image
-                src="/brand/mark.jpg"
+                src="/brand/mark.webp"
                 alt="Iasoonic"
                 width={48}
                 height={48}
@@ -210,7 +210,7 @@ export function HomePage() {
       <section className="overflow-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-10 md:grid-cols-2 md:px-8 md:py-16">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] shadow-lift">
-            <Image src="/images/lifestyle.jpg" alt="" fill className="object-cover" sizes="50vw" />
+            <Image src="/images/lifestyle.webp" alt="" fill className="object-cover" sizes="50vw" />
           </div>
           <div>
             <h2 className="font-display text-3xl text-ink md:text-4xl">{t("cleansTitle")}</h2>
@@ -223,7 +223,7 @@ export function HomePage() {
               ))}
             </ul>
             <div className="relative mt-8 h-40 w-40 overflow-hidden rounded-2xl shadow-soft">
-              <Image src="/images/appliance.jpg" alt="" fill className="object-cover" sizes="160px" />
+              <Image src="/images/appliance.webp" alt="" fill className="object-cover" sizes="160px" />
             </div>
           </div>
         </div>
@@ -236,7 +236,7 @@ export function HomePage() {
             <h2 className="font-display text-3xl text-ink md:text-4xl">{t("techTitle")}</h2>
             <p className="mt-4 text-ink-mute">{t("techBody")}</p>
             <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[1.4rem] shadow-soft">
-              <Image src="/images/pod-tank.jpg" alt="" fill className="object-cover" sizes="50vw" />
+              <Image src="/images/pod-tank.webp" alt="" fill className="object-cover" sizes="50vw" />
             </div>
           </div>
           <div>
@@ -273,10 +273,10 @@ export function HomePage() {
           <h2 className="font-display text-3xl md:text-5xl">{t("stepsTitle")}</h2>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              [t("step1"), t("step1Body"), "/images/pod-tank.jpg"],
-              [t("step2"), t("step2Body"), "/images/step-drop.jpg"],
-              [t("step3"), t("step3Body"), "/images/pod-white.jpg"],
-              [t("step4"), t("step4Body"), "/images/appliance.jpg"],
+              [t("step1"), t("step1Body"), "/images/pod-tank.webp"],
+              [t("step2"), t("step2Body"), "/images/step-drop.webp"],
+              [t("step3"), t("step3Body"), "/images/pod-white.webp"],
+              [t("step4"), t("step4Body"), "/images/appliance.webp"],
             ].map(([title, body, img], i) => (
               <div key={title}>
                 <div className="relative mb-4 aspect-square overflow-hidden rounded-[1.2rem]">
@@ -300,8 +300,8 @@ export function HomePage() {
         <h2 className="font-display text-3xl text-ink md:text-4xl">{t("colorsTitle")}</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {[
-            { name: t("colorWhite"), img: "/images/pod-white.jpg", sku: "ULTRA-POD-KIT-WHITE" },
-            { name: t("colorBlue"), img: "/images/pod-blue.jpg", sku: "ULTRA-POD-KIT-BLUE" },
+            { name: t("colorWhite"), img: "/images/pod-white.webp", sku: "ULTRA-POD-KIT-WHITE" },
+            { name: t("colorBlue"), img: "/images/pod-blue.webp", sku: "ULTRA-POD-KIT-BLUE" },
           ].map((c) => (
             <button
               key={c.sku}
@@ -356,7 +356,7 @@ export function HomePage() {
               ))}
             </ul>
             <div className="relative mt-8 aspect-square max-w-sm overflow-hidden rounded-[1.4rem] shadow-soft">
-              <Image src="/images/tablets.jpg" alt="" fill className="object-cover" sizes="400px" />
+              <Image src="/images/tablets.webp" alt="" fill className="object-cover" sizes="400px" />
             </div>
           </div>
           <div>

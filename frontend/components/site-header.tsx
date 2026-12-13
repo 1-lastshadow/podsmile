@@ -21,7 +21,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <Image
-            src="/brand/mark.jpg"
+            src="/brand/mark.webp"
             alt=""
             width={36}
             height={36}
