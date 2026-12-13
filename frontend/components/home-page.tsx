@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -105,7 +105,7 @@ export function HomePage() {
   function addKit() {
     addItem({
       sku: "ULTRA-POD-KIT",
-      name: "Iasoonic Ultrasonic Pod Kit",
+      name: "Podsmile Ultrasonic Pod Kit",
       price: PRICE,
       image: "/images/pod-white.webp",
       color: locale === "ar" ? t("colorWhite") : "Arctic White",
@@ -134,7 +134,7 @@ export function HomePage() {
             <div className="mb-4 flex items-center gap-3">
               <Image
                 src="/brand/mark.webp"
-                alt="Iasoonic"
+                alt="Podsmile"
                 width={48}
                 height={48}
                 className="h-12 w-12 rounded-full object-cover shadow-soft"
@@ -309,7 +309,7 @@ export function HomePage() {
               onClick={() =>
                 addItem({
                   sku: c.sku,
-                  name: `Iasoonic Pod · ${c.name}`,
+                  name: `Podsmile Pod · ${c.name}`,
                   price: PRICE,
                   image: c.img,
                   color: c.name,
@@ -337,13 +337,13 @@ export function HomePage() {
             <ul className="mt-8 space-y-3 text-ink-soft">
               {(locale === "ar"
                 ? [
-                    "١× جهاز آياسونيك فوق صوتي",
+                    "١× جهاز بودسمايل فوق صوتي",
                     "٣٠× قرص تنظيف (بداية)",
                     "كابل USB",
                     "دليل سريع",
                   ]
                 : [
-                    "1× Iasoonic ultrasonic cleaner pod",
+                    "1× Podsmile ultrasonic cleaner pod",
                     "30× cleaning tablets (starter)",
                     "USB power cable",
                     "Quick-start guide",

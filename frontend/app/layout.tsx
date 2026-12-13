@@ -1,23 +1,23 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { CartDrawer } from "@/components/cart-drawer";
 import { PixelScripts } from "@/components/pixel-scripts";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Iasoonic · Ultrasonic Aligner & Retainer Cleaner | Dubai",
+  title: "Podsmile · Ultrasonic Aligner & Retainer Cleaner | Dubai",
   description:
-    "Iasoonic ultrasonic pod for clear aligners, retainers, and night guards. Free UAE delivery. Cash on delivery.",
+    "Podsmile ultrasonic pod for clear aligners, retainers, and night guards. Free UAE delivery. Cash on delivery.",
   metadataBase: new URL("https://www.mypodsmile.com"),
   icons: {
     icon: [{ url: "/icon.webp", type: "image/webp" }],
     apple: [{ url: "/icon.webp" }],
   },
   openGraph: {
-    title: "Iasoonic · Ultrasonic Cleaner Pod",
+    title: "Podsmile · Ultrasonic Cleaner Pod",
     description: "Deep-clean aligners and retainers. COD across the UAE.",
     url: "https://www.mypodsmile.com",
-    siteName: "Iasoonic",
+    siteName: "Podsmile",
     type: "website",
     images: [{ url: "/images/pod-white.webp" }],
   },

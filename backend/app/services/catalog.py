@@ -9,7 +9,7 @@ SHIPPING_NOTE = "Free delivery across the UAE · 1–3 business days · Cash on 
 PRODUCTS: dict[str, ProductOut] = {
     "ULTRA-POD-KIT": ProductOut(
         sku="ULTRA-POD-KIT",
-        name="Iasoonic Ultrasonic Pod Kit",
+        name="Podsmile Ultrasonic Pod Kit",
         tagline="Clinical-grade clean for aligners, retainers, and night guards — made for Dubai routines.",
         description=(
             "Compact 42,000 Hz ultrasonic cleaner with stainless tank and starter cleaning tablets. "
@@ -18,7 +18,7 @@ PRODUCTS: dict[str, ProductOut] = {
         price_aed=Decimal("249.00"),
         compare_at_aed=Decimal("349.00"),
         includes=[
-            "1× Iasoonic ultrasonic cleaner pod",
+            "1× Podsmile ultrasonic cleaner pod",
             "30× cleaning tablets (starter)",
             "USB power cable",
             "Quick-start guide (EN)",
@@ -32,7 +32,7 @@ PRODUCTS: dict[str, ProductOut] = {
         name="Cleaning Tablets Refill (60)",
         tagline="Two-month boost for your ultrasonic cycles.",
         description=(
-            "Effervescent tablets sized for the Iasoonic pod. "
+            "Effervescent tablets sized for the Podsmile pod. "
             "One tablet per cycle for a fresher, clearer appliance."
         ),
         price_aed=Decimal("89.00"),

@@ -15,7 +15,7 @@ async def lifespan(_app: FastAPI):
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
-        title="Iasoonic COD API",
+        title="Podsmile COD API",
         version="0.1.0",
         lifespan=lifespan,
     )

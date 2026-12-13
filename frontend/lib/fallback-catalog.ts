@@ -3,7 +3,7 @@ import { market } from "@/lib/config";
 
 export const fallbackHeroProduct: Product = {
   sku: "ULTRA-POD-KIT",
-  name: "Iasoonic Ultrasonic Pod Kit",
+  name: "Podsmile Ultrasonic Pod Kit",
   tagline:
     "Clinical-grade clean for aligners, retainers, and night guards — made for Dubai routines.",
   description:
@@ -11,7 +11,7 @@ export const fallbackHeroProduct: Product = {
   price_aed: "249.00",
   compare_at_aed: "349.00",
   includes: [
-    "1× Iasoonic ultrasonic cleaner pod",
+    "1× Podsmile ultrasonic cleaner pod",
     "30× cleaning tablets (starter)",
     "USB power cable",
     "Quick-start guide (EN)",

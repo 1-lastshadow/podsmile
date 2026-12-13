@@ -9,8 +9,8 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+asyncpg://sonic:sonic_dev_only_change_me@localhost:5432/sonic_cod"
     )
-    frontend_origin: str = "https://www.iasoonic.com"
-    cors_extra_origins: str = "https://iasoonic.com,http://www.iasoonic.com,http://iasoonic.com"
+    frontend_origin: str = "https://www.Podsmile.com"
+    cors_extra_origins: str = "https://Podsmile.com,http://www.Podsmile.com,http://Podsmile.com"
     admin_api_key: str = "change_me_to_a_long_random_string"
 
     meta_capi_token: str = ""

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   createContext,
@@ -14,7 +14,7 @@ export type Locale = "en" | "ar";
 
 const dict = {
   en: {
-    brand: "Iasoonic",
+    brand: "Podsmile",
     navHow: "How it works",
     navProduct: "Product",
     navFaq: "FAQ",
@@ -27,6 +27,20 @@ const dict = {
     buyCod: "Buy with COD",
     freeShipping: "Free UAE shipping",
     riskFree: "Pay on delivery",
+    warranty: "1-Year Warranty",
+    guarantee: "30-Day Guarantee",
+    reviewsCount: "4.9/5 (1,284 reviews)",
+    upsellTitle: "Add 60-Day Cleaning Tablets",
+    upsellPrice: "+ AED 89.00",
+    upsellDesc: "Two-month boost for your ultrasonic cycles.",
+    upsellAdd: "Add",
+    upsellAdded: "Added",
+    accDetails: "Product Details",
+    accShipping: "Shipping & Returns",
+    accFaq: "Frequently Asked Questions",
+    accDetailsBody: "The Podsmile pod uses 42,000 Hz ultrasonic waves to clean your aligners, retainers, and night guards at a microscopic level. It features a durable stainless steel tank and runs a quiet ~5 minute cycle.",
+    accShippingBody: "We offer free shipping across the UAE. Orders are delivered within 1-3 business days. You can pay securely with Cash on Delivery when your package arrives.",
+    accFaqBody: "Q: Is it safe for Invisalign?\nA: Yes, it is perfectly safe for all clear aligners and retainers.\n\nQ: Do I need the tablets?\nA: The pod cleans well with just water, but the tablets provide an extra boost for odor and tough stains.",
     heroTitle: "Ultrasonic clean for aligners, retainers & night guards",
     heroSub:
       "Clinical-grade 42,000 Hz technology — built for Dubai routines. Cash on delivery across the UAE.",
@@ -36,19 +50,19 @@ const dict = {
     trust4: "Stainless steel tank",
     problemTitle: "Cloudy trays. Stubborn odor. Daily friction.",
     problemBody:
-      "Soaking alone leaves haze in the grooves. Brushing scratches clear plastic. Iasoonic uses ultrasonic cavitation for a deeper, gentler clean.",
+      "Soaking alone leaves haze in the grooves. Brushing scratches clear plastic. Podsmile uses ultrasonic cavitation for a deeper, gentler clean.",
     problem: "Your problem",
     problemText: "Bacteria film and cloudy build-up on appliances you wear for hours.",
     solution: "Our solution",
     solutionText: "High-frequency ultrasonic waves + optional tablet boost.",
     result: "The result",
     resultText: "Clearer appliances, fresher feel, a simple nightly ritual.",
-    cleansTitle: "What can Iasoonic clean?",
+    cleansTitle: "What can Podsmile clean?",
     cleansBody:
       "Designed for oral appliances — aligners, retainers, night guards, mouthguards and more.",
     techTitle: "Trusted ultrasonic technology",
     techBody:
-      "Ultrasonic cleaners have been used in clinical dental settings for decades. Iasoonic brings that principle home: remove plaque haze and debris without damaging appliance shape.",
+      "Ultrasonic cleaners have been used in clinical dental settings for decades. Podsmile brings that principle home: remove plaque haze and debris without damaging appliance shape.",
     whyNoUvTitle: "Why no UV?",
     whyNoUvBody:
       "UV light struggles in cloudy water and cannot reach every surface. Ultrasonic energy cleans mechanically across the whole appliance — even hard-to-reach areas.",
@@ -93,7 +107,7 @@ const dict = {
     langSwitch: "العربية",
   },
   ar: {
-    brand: "Iasoonic",
+    brand: "Podsmile",
     navHow: "طريقة الاستخدام",
     navProduct: "المنتج",
     navFaq: "الأسئلة",
@@ -106,6 +120,20 @@ const dict = {
     buyCod: "اشترِ بالدفع عند الاستلام",
     freeShipping: "توصيل مجاني داخل الإمارات",
     riskFree: "ادفع عند الاستلام",
+    warranty: "ضمان لمدة سنة",
+    guarantee: "ضمان 30 يوم",
+    reviewsCount: "4.9/5 (1,284 تقييم)",
+    upsellTitle: "أضف أقراص التنظيف (تكفي 60 يوم)",
+    upsellPrice: "+ 89.00 درهم",
+    upsellDesc: "دفعة إضافية لدورات التنظيف فوق الصوتي.",
+    upsellAdd: "إضافة",
+    upsellAdded: "تمت الإضافة",
+    accDetails: "تفاصيل المنتج",
+    accShipping: "الشحن والاسترجاع",
+    accFaq: "الأسئلة الشائعة",
+    accDetailsBody: "يستخدم جهاز بودسمايل موجات فوق صوتية بتردد 42,000 هرتز لتنظيف التقويم والريتينر على مستوى مجهري. يتميز بخزان متين من الستانلس ستيل ودورة هادئة تستغرق حوالي 5 دقائق.",
+    accShippingBody: "نوفر شحن مجاني لجميع أنحاء الإمارات. تصل الطلبات خلال 1-3 أيام عمل. يمكنك الدفع بأمان عند الاستلام.",
+    accFaqBody: "س: هل هو آمن لتقويم إنفزلاين؟\nج: نعم، آمن تماماً لجميع أنواع التقويم الشفاف والريتينر.\n\nس: هل أحتاج إلى الأقراص؟\nج: ينظف الجهاز جيداً بالماء فقط، لكن الأقراص توفر دفعة إضافية لإزالة الروائح والبقع الصعبة.",
     heroTitle: "تنظيف بالموجات فوق الصوتية لتقويم الشفّاف والريتينر وواقي الأسنان",
     heroSub:
       "تقنية 42,000 هرتز بمستوى عيادي — لروتين دبي. الدفع عند الاستلام في كل الإمارات.",
@@ -115,19 +143,19 @@ const dict = {
     trust4: "خزان ستانلس ستيل",
     problemTitle: "تقويم غائم. رائحة مزعجة. عناء يومي.",
     problemBody:
-      "النقع وحده يترك الضباب في الشقوق. والفرشاة تخدش البلاستيك الشفاف. آياسونيك يستخدم التجويف فوق الصوتي لتنظيف أعمق وألطف.",
+      "النقع وحده يترك الضباب في الشقوق. والفرشاة تخدش البلاستيك الشفاف. بودسمايل يستخدم التجويف فوق الصوتي لتنظيف أعمق وألطف.",
     problem: "المشكلة",
     problemText: "طبقة بكتيريا وتراكم غائم على أجهزة ترتديها لساعات.",
     solution: "الحل",
     solutionText: "موجات فوق صوتية عالية التردد + أقراص تنظيف اختيارية.",
     result: "النتيجة",
     resultText: "أجهزة أنظف، إحساس أنقى، وطقس ليلي بسيط.",
-    cleansTitle: "ماذا ينظّف آياسونيك؟",
+    cleansTitle: "ماذا ينظّف بودسمايل؟",
     cleansBody:
       "مصمم لأجهزة الفم — التقويم الشفاف، الريتينر، واقي الليل، واقيات الأسنان والمزيد.",
     techTitle: "تقنية فوق صوتية موثوقة",
     techBody:
-      "أجهزة التنظيف فوق الصوتي تُستخدم في العيادات منذ عقود. آياسونيك يجلب هذا المبدأ للمنزل: إزالة الضباب والبقايا دون إتلاف شكل الجهاز.",
+      "أجهزة التنظيف فوق الصوتي تُستخدم في العيادات منذ عقود. بودسمايل يجلب هذا المبدأ للمنزل: إزالة الضباب والبقايا دون إتلاف شكل الجهاز.",
     whyNoUvTitle: "لماذا بدون UV؟",
     whyNoUvBody:
       "ضوء UV يضعف في الماء العكر ولا يصل لكل الأسطح. الطاقة فوق الصوتية تنظّف ميكانيكياً على كامل الجهاز.",
@@ -189,13 +217,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("iasoonic_locale") as Locale | null;
+    const saved = window.localStorage.getItem("Podsmile_locale") as Locale | null;
     if (saved === "en" || saved === "ar") setLocaleState(saved);
   }, []);
 
   const setLocale = useCallback((l: Locale) => {
     setLocaleState(l);
-    window.localStorage.setItem("iasoonic_locale", l);
+    window.localStorage.setItem("Podsmile_locale", l);
     document.documentElement.lang = l;
     document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   }, []);

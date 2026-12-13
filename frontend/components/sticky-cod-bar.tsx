@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
@@ -29,7 +29,7 @@ export function StickyCodBar({ price, compareAt }: Props) {
             onClick={() => {
               addItem({
                 sku: "ULTRA-POD-KIT-WHITE",
-                name: "Iasoonic Pod Kit",
+                name: "Podsmile Pod Kit",
                 price,
                 image: "/images/pod-white.webp",
               });

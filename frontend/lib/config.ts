@@ -1,4 +1,4 @@
-export const brand = process.env.NEXT_PUBLIC_BRAND || "Iasoonic";
+export const brand = process.env.NEXT_PUBLIC_BRAND || "Podsmile";
 export const domain = process.env.NEXT_PUBLIC_DOMAIN || "mypodsmile.com";
 export const apiUrl =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
