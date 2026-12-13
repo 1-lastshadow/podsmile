@@ -27,8 +27,8 @@ const config: Config = {
         gold: "#B08D57",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["Fraunces", "Georgia", "serif"],
+        sans: ["DM Sans", "system-ui", "sans-serif"],
       },
       boxShadow: {
         lift: "0 22px 60px rgba(16, 36, 31, 0.14)",

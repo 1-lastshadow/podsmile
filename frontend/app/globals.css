@@ -6,6 +6,9 @@
   --bg: #f7f4ef;
   --ink: #10241f;
   --aqua: #0f7a6e;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-arabic: "Noto Sans Arabic", "DM Sans", system-ui, sans-serif;
 }
 
 html {
