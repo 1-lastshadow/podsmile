@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { SiteHeader } from "@/components/site-header";
+import { SiteHeader }
+import { VideoSlot } from "@/components/site-header";
 import { useCart } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n";
 import { formatAed } from "@/lib/utils";
