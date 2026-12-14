@@ -2,12 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import {
   IconShield,
   IconSpark,
   IconTruck,
   IconWave,
 } from "@/components/icons";
+import { ProductStage } from "@/components/product-stage";
+import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { StickyCodBar } from "@/components/sticky-cod-bar";
 import { VideoSlot } from "@/components/video-slot";
@@ -118,8 +121,8 @@ export function HomePage() {
   }
 
   return (
-    <main className="pb-24 md:pb-0">
-      {/* HERO */}
+    <main className="overflow-x-hidden pb-32 md:pb-0">
+      {/* HERO — mobile: brand + 3D stage first */}
       <section className="relative min-h-[100svh] overflow-hidden">
         <div className="absolute inset-0">
           <Image
@@ -127,77 +130,56 @@ export function HomePage() {
             alt=""
             fill
             priority
-            className="object-cover object-[center_30%] scale-105 opacity-95"
+            className="object-cover object-[center_28%] scale-105 opacity-90"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f4faf8] via-[#f4faf8]/92 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#eef4f1] via-transparent to-[#f4faf8]/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#f4faf8]/95 via-[#f4faf8]/75 to-[#eef4f1] md:bg-gradient-to-r md:from-[#f4faf8] md:via-[#f4faf8]/90 md:to-transparent" />
         </div>
         <SiteHeader />
-        <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-10 px-5 pb-20 pt-28 md:grid-cols-2 md:px-8 md:pb-24">
-          <div className="max-w-xl reveal">
-            <div className="mb-4 flex items-center gap-3">
-              <Image
-                src="/brand/mark.webp"
-                alt="Podsmile"
-                width={48}
-                height={48}
-                className="h-12 w-12 rounded-full object-cover shadow-soft ring-2 ring-aqua/20"
-              />
-              <p className="font-display text-4xl font-semibold text-ink sm:text-5xl md:text-6xl">
-                {t("brand")}
-              </p>
+
+        <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center px-4 pb-28 pt-20 md:grid md:grid-cols-2 md:items-center md:gap-10 md:px-8 md:pb-24 md:pt-28">
+          {/* Mobile 3D stage — always visible */}
+          <div className="order-1 w-full max-w-[280px] reveal reveal-delay-1 md:order-2 md:max-w-md">
+            <ProductStage src="/images/pod-white.webp" priority />
+          </div>
+
+          <div className="order-2 mt-4 w-full max-w-xl text-center reveal md:order-1 md:mt-0 md:text-start">
+            <div className="mb-3 flex justify-center md:justify-start">
+              <BrandLogo size="lg" href={undefined} />
             </div>
-            <h1 className="mt-2 text-lg text-ink-soft sm:text-xl reveal reveal-delay-1">
+            <h1 className="mt-2 text-base leading-snug text-ink-soft sm:text-xl reveal reveal-delay-1">
               {t("heroTitle")}
             </h1>
-            <p className="mt-3 text-sm text-ink-mute reveal reveal-delay-2">{t("heroSub")}</p>
-            <p className="mt-5 flex flex-wrap items-baseline gap-3 reveal reveal-delay-2">
+            <p className="mt-2 text-sm text-ink-mute reveal reveal-delay-2">{t("heroSub")}</p>
+            <p className="mt-5 flex flex-wrap items-baseline justify-center gap-2.5 reveal reveal-delay-2 md:justify-start">
               <span className="text-3xl font-bold text-aqua-deep">{formatAed(PRICE)}</span>
               <span className="text-sm text-ink-mute line-through">{formatAed(COMPARE)}</span>
-              <span className="rounded-full bg-aqua/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-aqua">
+              <span className="rounded-full bg-aqua/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-aqua-deep">
                 COD
               </span>
             </p>
-            <div className="mt-8 flex flex-wrap gap-3 reveal reveal-delay-3">
+            <div className="mt-6 flex w-full flex-col gap-2.5 reveal reveal-delay-3 sm:flex-row sm:justify-center md:justify-start">
               <button
                 type="button"
-                onClick={addKit}
-                className="rounded-full bg-aqua px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-aqua/30 transition hover:scale-[1.03] hover:bg-aqua-deep active:scale-[0.98]"
+                onClick={buyKitCod}
+                className="w-full rounded-full bg-gradient-to-r from-aqua-bright to-aqua-deep px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-aqua/35 transition active:scale-[0.98] sm:w-auto"
               >
-                {t("addToCart")}
+                {t("buyCod")}
               </button>
               <Link
                 href="/product"
-                className="rounded-full border border-ink/15 bg-white/70 px-5 py-3.5 text-sm font-medium text-ink-soft backdrop-blur transition hover:border-aqua/40 hover:bg-white"
+                className="w-full rounded-full border border-ink/15 bg-white/80 px-5 py-3.5 text-center text-sm font-medium text-ink-soft backdrop-blur transition sm:w-auto"
               >
                 {t("navProduct")}
               </Link>
             </div>
           </div>
-
-          {/* 3D product stage */}
-          <div className="product-stage relative mx-auto hidden w-full max-w-md md:block reveal reveal-delay-2">
-            <div className="product-glow absolute inset-8 rounded-full" />
-            <div className="pulse-ring relative mx-auto aspect-square w-[85%]">
-              <div className="product-stage-card animate-float-3d relative h-full w-full overflow-hidden rounded-[2rem] bg-white/40">
-                <Image
-                  src="/images/pod-white.webp"
-                  alt="Podsmile pod"
-                  fill
-                  className="object-cover"
-                  sizes="420px"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Trust */}
-      <section className="border-y border-ink/8 bg-white/70 backdrop-blur-sm">
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-2 md:grid-cols-4 md:px-8">
+      {/* Trust — horizontal scroll on phone */}
+      <section className="border-y border-ink/8 bg-white/80 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl gap-3 overflow-x-auto px-4 py-5 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-8 md:py-8">
           {[
             [IconWave, t("trust1")],
             [IconTruck, t("trust2")],
@@ -208,9 +190,9 @@ export function HomePage() {
             return (
               <div
                 key={i}
-                className="flex items-center gap-3 rounded-2xl bg-aqua/5 px-3 py-2 text-sm font-medium text-ink-soft transition hover:bg-aqua/10"
+                className="flex min-w-[70%] shrink-0 items-center gap-3 rounded-2xl bg-aqua/5 px-4 py-3 text-sm font-medium text-ink-soft sm:min-w-[45%] md:min-w-0"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-aqua shadow-soft">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-aqua shadow-soft">
                   <I />
                 </span>
                 <span>{label as string}</span>
@@ -222,166 +204,199 @@ export function HomePage() {
 
       {/* Problem / solution */}
       <section className="section-pad">
-        <h2 className="font-display text-3xl text-ink md:text-5xl">{t("problemTitle")}</h2>
-        <p className="mt-4 max-w-2xl text-ink-mute">{t("problemBody")}</p>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <Reveal>
+          <h2 className="font-display text-3xl text-ink md:text-5xl">{t("problemTitle")}</h2>
+          <p className="mt-4 max-w-2xl text-ink-mute">{t("problemBody")}</p>
+        </Reveal>
+        <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3 md:gap-6">
           {[
             [t("problem"), t("problemText")],
             [t("solution"), t("solutionText")],
             [t("result"), t("resultText")],
-          ].map(([title, body]) => (
-            <div key={title} className="border-t border-aqua/40 pt-5">
-              <h3 className="font-display text-xl text-ink">{title}</h3>
-              <p className="mt-2 text-sm text-ink-mute">{body}</p>
-            </div>
+          ].map(([title, body], i) => (
+            <Reveal key={title} delay={i * 80}>
+              <div className="rounded-2xl border border-aqua/20 bg-white/60 p-5 pt-4 shadow-soft">
+                <h3 className="font-display text-xl text-ink">{title}</h3>
+                <p className="mt-2 text-sm text-ink-mute">{body}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      {/* What it cleans + lifestyle */}
-      <section className="overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-10 md:grid-cols-2 md:px-8 md:py-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] shadow-lift">
-            <Image src="/images/lifestyle.webp" alt="" fill className="object-cover" sizes="50vw" />
-          </div>
-          <div>
+      {/* What it cleans — mobile-first stack */}
+      <section className="overflow-hidden px-4 py-12 md:px-8 md:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-10">
+          <Reveal>
+            <div className="product-stage relative aspect-[4/3] w-full overflow-hidden rounded-[1.4rem]">
+              <div className="product-glow absolute inset-6 opacity-60" />
+              <div className="product-stage-card relative h-full w-full overflow-hidden rounded-[1.4rem]">
+                <Image
+                  src="/images/lifestyle.webp"
+                  alt=""
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:768px) 100vw, 50vw"
+                />
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
             <h2 className="font-display text-3xl text-ink md:text-4xl">{t("cleansTitle")}</h2>
             <p className="mt-3 text-ink-mute">{t("cleansBody")}</p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {cleans.map((item) => (
-                <li key={item} className="border-l-2 border-gold/70 pl-4 text-ink-soft rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-4">
+                <li
+                  key={item}
+                  className="rounded-xl bg-white/70 px-4 py-3 text-sm text-ink-soft shadow-soft border-s-2 border-gold"
+                >
                   {item}
                 </li>
               ))}
             </ul>
-            <div className="relative mt-8 h-40 w-40 overflow-hidden rounded-2xl shadow-soft">
+            <div className="relative mt-6 h-36 w-36 overflow-hidden rounded-2xl shadow-lift md:h-40 md:w-40">
               <Image src="/images/appliance.webp" alt="" fill className="object-cover" sizes="160px" />
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Tech + why no UV */}
       <section className="border-y border-ink/8 bg-white/40">
-        <div className="section-pad grid gap-12 md:grid-cols-2">
-          <div>
+        <div className="section-pad grid gap-10 md:grid-cols-2 md:gap-12">
+          <Reveal>
             <h2 className="font-display text-3xl text-ink md:text-4xl">{t("techTitle")}</h2>
             <p className="mt-4 text-ink-mute">{t("techBody")}</p>
-            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[1.4rem] shadow-soft">
-              <Image src="/images/pod-tank.webp" alt="" fill className="object-cover" sizes="50vw" />
+            <div className="product-stage relative mt-8 aspect-[4/3] overflow-hidden rounded-[1.4rem]">
+              <div className="product-stage-card animate-float-3d relative h-full w-full overflow-hidden rounded-[1.4rem]">
+                <Image src="/images/pod-tank.webp" alt="" fill className="object-cover" sizes="50vw" />
+              </div>
             </div>
-          </div>
-          <div>
+          </Reveal>
+          <Reveal delay={120}>
             <h2 className="font-display text-3xl text-ink md:text-4xl">{t("whyNoUvTitle")}</h2>
             <p className="mt-4 text-ink-mute">{t("whyNoUvBody")}</p>
             <VideoSlot className="mt-8" label={locale === "ar" ? "فيديو التقنية" : "Technology video"} />
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* How it works science */}
+      {/* How it works */}
       <section id="how" className="section-pad">
-        <h2 className="font-display text-3xl text-ink md:text-5xl">{t("howTitle")}</h2>
-        <p className="mt-3 max-w-xl text-ink-mute">{t("howSub")}</p>
-        <VideoSlot className="mt-8" label={locale === "ar" ? "فيديو الشرح الكامل" : "Full explain video"} />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <Reveal>
+          <h2 className="font-display text-3xl text-ink md:text-5xl">{t("howTitle")}</h2>
+          <p className="mt-3 max-w-xl text-ink-mute">{t("howSub")}</p>
+        </Reveal>
+        <Reveal delay={80}>
+          <VideoSlot className="mt-8" label={locale === "ar" ? "فيديو الشرح الكامل" : "Full explain video"} />
+        </Reveal>
+        <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
           {[
             [t("stepWave"), t("stepWaveBody")],
             [t("stepCavitation"), t("stepCavitationBody")],
             [t("stepMicro"), t("stepMicroBody")],
           ].map(([title, body], i) => (
-            <div key={title} className="rounded-[1.25rem] bg-white/70 p-6 shadow-soft">
-              <p className="font-display text-3xl text-aqua/40">0{i + 1}</p>
-              <h3 className="mt-2 font-semibold text-ink">{title}</h3>
-              <p className="mt-2 text-sm text-ink-mute">{body}</p>
-            </div>
+            <Reveal key={title} delay={i * 90}>
+              <div className="rounded-[1.25rem] bg-white/80 p-5 shadow-soft md:p-6">
+                <p className="font-display text-3xl text-aqua/40">0{i + 1}</p>
+                <h3 className="mt-2 font-semibold text-ink">{title}</h3>
+                <p className="mt-2 text-sm text-ink-mute">{body}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      {/* 4 steps ritual */}
+      {/* 4 steps */}
       <section className="border-y border-ink/8 bg-ink text-pearl">
-        <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-          <h2 className="font-display text-3xl md:text-5xl">{t("stepsTitle")}</h2>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:px-8 md:py-28">
+          <Reveal>
+            <h2 className="font-display text-3xl md:text-5xl">{t("stepsTitle")}</h2>
+          </Reveal>
+          <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-8">
             {[
               [t("step1"), t("step1Body"), "/images/pod-tank.webp"],
               [t("step2"), t("step2Body"), "/images/step-drop.webp"],
               [t("step3"), t("step3Body"), "/images/pod-white.webp"],
               [t("step4"), t("step4Body"), "/images/appliance.webp"],
             ].map(([title, body, img], i) => (
-              <div key={title}>
-                <div className="relative mb-4 aspect-square overflow-hidden rounded-[1.2rem]">
-                  <Image src={img} alt="" fill className="object-cover" sizes="25vw" />
+              <Reveal key={title} delay={i * 70}>
+                <div className="relative mb-3 aspect-square overflow-hidden rounded-[1.1rem]">
+                  <Image src={img} alt="" fill className="object-cover" sizes="40vw" />
                 </div>
-                <p className="text-sm text-aqua-bright">0{i + 1}</p>
-                <h3 className="mt-1 text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm text-pearl/70">{body}</p>
-              </div>
+                <p className="text-xs text-aqua-bright sm:text-sm">0{i + 1}</p>
+                <h3 className="mt-1 text-sm font-semibold sm:text-lg">{title}</h3>
+                <p className="mt-1 text-xs text-pearl/70 sm:text-sm">{body}</p>
+              </Reveal>
             ))}
           </div>
-          <VideoSlot
-            className="mt-12 border-pearl/20 bg-white/5"
-            label={locale === "ar" ? "فيديو الخطوات" : "Steps video"}
-          />
+          <Reveal delay={100}>
+            <VideoSlot
+              className="mt-10 border-pearl/20 bg-white/5 md:mt-12"
+              label={locale === "ar" ? "فيديو الخطوات" : "Steps video"}
+            />
+          </Reveal>
         </div>
       </section>
 
       {/* Colors */}
       <section className="section-pad">
-        <h2 className="font-display text-3xl text-ink md:text-4xl">{t("colorsTitle")}</h2>
-        <div className="mt-10 grid gap-8 md:grid-cols-2">
+        <Reveal>
+          <h2 className="font-display text-3xl text-ink md:text-4xl">{t("colorsTitle")}</h2>
+        </Reveal>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 md:mt-10 md:gap-8">
           {[
             { name: t("colorWhite"), img: "/images/pod-white.webp", sku: "ULTRA-POD-KIT-WHITE" },
             { name: t("colorBlue"), img: "/images/pod-blue.webp", sku: "ULTRA-POD-KIT-BLUE" },
           ].map((c, i) => (
-            <button
-              key={c.sku}
-              type="button"
-              onClick={() =>
-                addItem({
-                  sku: c.sku,
-                  name: `Podsmile Pod · ${c.name}`,
-                  price: PRICE,
-                  image: c.img,
-                  color: c.name,
-                })
-              }
-              className="product-stage group text-start"
-            >
-              <div className="product-glow absolute inset-4 rounded-full opacity-70" />
-              <div
-                className={`product-stage-card relative overflow-hidden rounded-[1.6rem] bg-white/80 shadow-soft transition hover:shadow-lift ${
-                  i === 1 ? "[transform:rotateY(8deg)_rotateX(4deg)]" : ""
-                }`}
+            <Reveal key={c.sku} delay={i * 100}>
+              <button
+                type="button"
+                onClick={() =>
+                  addItem({
+                    sku: c.sku,
+                    name: `Podsmile Pod · ${c.name}`,
+                    price: PRICE,
+                    image: c.img,
+                    color: c.name,
+                  })
+                }
+                className="product-stage group w-full text-start"
               >
-                <div className="relative aspect-square">
-                  <Image
-                    src={c.img}
-                    alt={c.name}
-                    fill
-                    className="object-cover transition duration-500 group-hover:scale-[1.04]"
-                    sizes="50vw"
-                  />
+                <div className="product-glow absolute inset-3 rounded-full opacity-70" />
+                <div
+                  className={`product-stage-card relative overflow-hidden rounded-[1.4rem] bg-white/85 shadow-soft ${
+                    i === 1 ? "[transform:rotateY(8deg)_rotateX(4deg)]" : ""
+                  }`}
+                >
+                  <div className="relative aspect-square">
+                    <Image
+                      src={c.img}
+                      alt={c.name}
+                      fill
+                      className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                      sizes="(max-width:640px) 100vw, 50vw"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4">
+                    <span className="font-medium text-ink">{c.name}</span>
+                    <span className="rounded-full bg-aqua/10 px-3 py-1 text-xs font-semibold text-aqua-deep sm:text-sm">
+                      {t("addToCart")}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between px-5 py-4">
-                  <span className="font-medium text-ink">{c.name}</span>
-                  <span className="rounded-full bg-aqua/10 px-3 py-1 text-sm font-semibold text-aqua-deep">
-                    {t("addToCart")}
-                  </span>
-                </div>
-              </div>
-            </button>
+              </button>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* Kit + specs */}
       <section id="details" className="border-y border-ink/8 bg-white/40">
-        <div className="section-pad grid gap-14 md:grid-cols-2">
-          <div>
+        <div className="section-pad grid gap-10 md:grid-cols-2 md:gap-14">
+          <Reveal>
             <h2 className="font-display text-3xl text-ink md:text-4xl">{t("kitTitle")}</h2>
-            <ul className="mt-8 space-y-3 text-ink-soft">
+            <ul className="mt-6 space-y-3 text-ink-soft md:mt-8">
               {(locale === "ar"
                 ? [
                     "١× جهاز بودسمايل فوق صوتي",
@@ -402,13 +417,13 @@ export function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="relative mt-8 aspect-square max-w-sm overflow-hidden rounded-[1.4rem] shadow-soft">
-              <Image src="/images/tablets.webp" alt="" fill className="object-cover" sizes="400px" />
+            <div className="relative mt-8 aspect-square max-w-xs overflow-hidden rounded-[1.4rem] shadow-soft">
+              <Image src="/images/tablets.webp" alt="" fill className="object-cover" sizes="320px" />
             </div>
-          </div>
-          <div>
+          </Reveal>
+          <Reveal delay={100}>
             <h2 className="font-display text-3xl text-ink md:text-4xl">{t("specsTitle")}</h2>
-            <dl className="mt-8 space-y-4 text-sm">
+            <dl className="mt-6 space-y-4 text-sm md:mt-8">
               {[
                 ["Frequency", "42,000 Hz", "التردد", "42,000 هرتز"],
                 ["Tank", "Stainless · ~150ml", "الخزان", "ستانلس · ~150مل"],
@@ -423,19 +438,21 @@ export function HomePage() {
                 </div>
               ))}
             </dl>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Dentist endorsement slots — empty photo circles (no competitor faces) */}
+      {/* Dentists */}
       <section className="section-pad">
-        <h2 className="font-display text-3xl text-ink md:text-4xl">{t("dentistsTitle")}</h2>
-        <p className="mt-3 text-ink-mute">{t("dentistsSub")}</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-6">
+        <Reveal>
+          <h2 className="font-display text-3xl text-ink md:text-4xl">{t("dentistsTitle")}</h2>
+          <p className="mt-3 text-ink-mute">{t("dentistsSub")}</p>
+        </Reveal>
+        <div className="mt-8 flex flex-wrap justify-center gap-4 md:mt-10 md:gap-6">
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}
-              className="flex h-28 w-28 flex-col items-center justify-center rounded-full border border-dashed border-ink/20 bg-white/50 text-center text-[10px] uppercase tracking-wider text-ink-mute"
+              className="flex h-24 w-24 flex-col items-center justify-center rounded-full border border-dashed border-ink/20 bg-white/50 text-center text-[10px] uppercase tracking-wider text-ink-mute md:h-28 md:w-28"
             >
               {locale === "ar" ? "صورة طبيب" : "Clinician photo"}
             </div>
@@ -446,17 +463,21 @@ export function HomePage() {
       {/* Reviews */}
       <section id="reviews" className="border-y border-ink/8 bg-white/40">
         <div className="section-pad">
-          <h2 className="font-display text-3xl text-ink md:text-5xl">{t("reviewsTitle")}</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {REVIEWS.map((r) => (
-              <blockquote key={r.nameEn} className="rounded-[1.4rem] bg-pearl p-6 shadow-soft">
-                <p className="text-ink-soft">
-                  “{locale === "ar" ? r.textAr : r.textEn}”
-                </p>
-                <footer className="mt-4 text-sm font-medium text-ink">
-                  {locale === "ar" ? r.nameAr : r.nameEn}
-                </footer>
-              </blockquote>
+          <Reveal>
+            <h2 className="font-display text-3xl text-ink md:text-5xl">{t("reviewsTitle")}</h2>
+          </Reveal>
+          <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-6">
+            {REVIEWS.map((r, i) => (
+              <Reveal key={r.nameEn} delay={i * 80}>
+                <blockquote className="rounded-[1.4rem] bg-pearl p-5 shadow-soft md:p-6">
+                  <p className="text-ink-soft">
+                    “{locale === "ar" ? r.textAr : r.textEn}”
+                  </p>
+                  <footer className="mt-4 text-sm font-medium text-ink">
+                    {locale === "ar" ? r.nameAr : r.nameEn}
+                  </footer>
+                </blockquote>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -464,10 +485,12 @@ export function HomePage() {
 
       {/* FAQ */}
       <section id="faq" className="section-pad">
-        <h2 className="font-display text-3xl text-ink md:text-5xl">{t("faqTitle")}</h2>
-        <div className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+        <Reveal>
+          <h2 className="font-display text-3xl text-ink md:text-5xl">{t("faqTitle")}</h2>
+        </Reveal>
+        <div className="mt-8 divide-y divide-ink/10 border-y border-ink/10 md:mt-10">
           {FAQS.map((f) => (
-            <details key={f.qEn} className="group py-5">
+            <details key={f.qEn} className="group py-4 md:py-5">
               <summary className="cursor-pointer list-none font-medium text-ink">
                 <span className="flex items-center justify-between gap-4">
                   {locale === "ar" ? f.qAr : f.qEn}
@@ -483,29 +506,31 @@ export function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="mx-auto max-w-6xl px-5 pb-24 md:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-aqua-bright via-aqua-deep to-ink px-8 py-12 text-pearl shadow-lift md:px-14 md:py-16">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-aqua-bright/30 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 left-10 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
-          <p className="relative font-display text-3xl md:text-5xl">{t("ctaTitle")}</p>
-          <p className="relative mt-4 max-w-lg text-pearl/80">{t("ctaBody")}</p>
-          <div className="relative mt-8 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={addKit}
-              className="rounded-full bg-pearl px-7 py-3.5 text-sm font-semibold text-ink shadow-soft transition hover:scale-[1.03]"
-            >
-              {t("addToCart")} — {formatAed(PRICE)}
-            </button>
-            <button
-              type="button"
-              onClick={buyKitCod}
-              className="rounded-full border border-pearl/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-pearl backdrop-blur transition hover:bg-white/20"
-            >
-              {t("buyCod")}
-            </button>
+      <section className="mx-auto max-w-6xl px-4 pb-28 md:px-8 md:pb-24">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[1.6rem] bg-gradient-to-br from-aqua-bright via-aqua-deep to-ink px-6 py-10 text-pearl shadow-lift md:rounded-[2rem] md:px-14 md:py-16">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-aqua-bright/30 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-20 left-10 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
+            <p className="relative font-display text-3xl md:text-5xl">{t("ctaTitle")}</p>
+            <p className="relative mt-4 max-w-lg text-pearl/80">{t("ctaBody")}</p>
+            <div className="relative mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+              <button
+                type="button"
+                onClick={addKit}
+                className="rounded-full bg-pearl px-7 py-3.5 text-sm font-semibold text-ink shadow-soft transition active:scale-[0.98]"
+              >
+                {t("addToCart")} — {formatAed(PRICE)}
+              </button>
+              <button
+                type="button"
+                onClick={buyKitCod}
+                className="rounded-full border border-pearl/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-pearl backdrop-blur transition"
+              >
+                {t("buyCod")}
+              </button>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <StickyCodBar price={PRICE} compareAt={COMPARE} />

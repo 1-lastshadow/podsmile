@@ -1,9 +1,17 @@
-﻿import type { Metadata } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { CartDrawer } from "@/components/cart-drawer";
 import { CheckoutModal } from "@/components/checkout-modal";
 import { PixelScripts } from "@/components/pixel-scripts";
 import { Providers } from "@/components/providers";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: "#0d8f7f",
+};
 
 export const metadata: Metadata = {
   title: "Podsmile · Ultrasonic Aligner & Retainer Cleaner | Dubai",

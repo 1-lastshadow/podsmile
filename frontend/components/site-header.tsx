@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { IconCart } from "@/components/icons";
 import { useCart } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n";
@@ -14,51 +14,44 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
     <header
       className={
         solid
-          ? "sticky top-0 z-30 border-b border-ink/8 bg-pearl/95 backdrop-blur"
+          ? "sticky top-0 z-30 border-b border-ink/8 bg-pearl/95 backdrop-blur-md"
           : "absolute inset-x-0 top-0 z-30"
       }
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
-          <Image
-            src="/brand/mark.webp"
-            alt=""
-            width={36}
-            height={36}
-            className="h-9 w-9 rounded-full object-cover"
-          />
-          <span className="font-display text-xl font-semibold tracking-tight text-ink md:text-2xl">
-            {t("brand")}
-          </span>
-        </Link>
-
-        <nav className="hidden items-center gap-6 text-sm font-medium text-ink-soft lg:flex">
-          <Link href="/product" className="hover:text-aqua-deep">
-            {t("navProduct")}
-          </Link>
-          <a href="/#how" className="hover:text-aqua-deep">
-            {t("navHow")}
-          </a>
-          <a href="/#reviews" className="hover:text-aqua-deep">
-            {t("navReviews")}
-          </a>
-          <a href="/#faq" className="hover:text-aqua-deep">
-            {t("navFaq")}
-          </a>
-        </nav>
-
-        <div className="flex items-center gap-2 sm:gap-3">
+      <div className="relative mx-auto grid h-16 max-w-6xl grid-cols-3 items-center px-4 md:h-[4.25rem] md:px-8">
+        {/* Left */}
+        <div className="flex items-center justify-start gap-2">
           <button
             type="button"
             onClick={toggleLocale}
-            className="rounded-full border border-ink/10 bg-white/70 px-3 py-1.5 text-xs font-semibold text-ink-soft"
+            className="rounded-full border border-ink/10 bg-white/80 px-2.5 py-1.5 text-[11px] font-semibold text-ink-soft shadow-soft backdrop-blur sm:px-3 sm:text-xs"
           >
             {t("langSwitch")}
           </button>
+          <nav className="ms-2 hidden items-center gap-5 text-sm font-medium text-ink-soft lg:flex">
+            <Link href="/product" className="hover:text-aqua-deep">
+              {t("navProduct")}
+            </Link>
+            <a href="/#how" className="hover:text-aqua-deep">
+              {t("navHow")}
+            </a>
+            <a href="/#reviews" className="hover:text-aqua-deep">
+              {t("navReviews")}
+            </a>
+          </nav>
+        </div>
+
+        {/* Center logo */}
+        <div className="flex items-center justify-center">
+          <BrandLogo size="md" />
+        </div>
+
+        {/* Right */}
+        <div className="flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="relative rounded-full border border-ink/10 bg-white/70 p-2 text-ink"
+            className="relative rounded-full border border-ink/10 bg-white/80 p-2.5 text-ink shadow-soft backdrop-blur"
             aria-label={t("cart")}
           >
             <IconCart />

@@ -11,6 +11,7 @@ import {
   IconTruck,
   IconWave,
 } from "@/components/icons";
+import { ProductStage } from "@/components/product-stage";
 import { SiteHeader } from "@/components/site-header";
 import { StickyCodBar } from "@/components/sticky-cod-bar";
 import { VideoSlot } from "@/components/video-slot";
@@ -185,33 +186,26 @@ export default function ProductPage() {
   }
 
   return (
-    <main className="min-h-[100svh] bg-[#fcfcfc] pb-24 md:pb-16">
+    <main className="min-h-[100svh] overflow-x-hidden pb-32 md:pb-16">
       <SiteHeader solid />
 
       {/* BUY BOX */}
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-8 md:grid-cols-[1.2fr_1fr] md:px-8 md:py-12">
-        <div className="product-stage relative self-start md:sticky md:top-24">
-          <div className="product-glow absolute inset-6 rounded-full opacity-90" />
-          <div className="pulse-ring relative mx-auto w-full max-w-xl">
-            <div className="product-stage-card animate-float-3d relative aspect-square overflow-hidden rounded-3xl border border-white/60 bg-white shadow-lift">
-              <Image
-                src={active === 0 ? mainImage : GALLERY[active]}
-                alt="Podsmile pod"
-                fill
-                className="object-cover transition duration-500"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
-            </div>
-          </div>
-          <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-6 md:grid-cols-[1.2fr_1fr] md:gap-12 md:px-8 md:py-12">
+        <div className="relative self-start md:sticky md:top-24">
+          <ProductStage
+            src={active === 0 ? mainImage : GALLERY[active]}
+            className="max-w-none"
+            sizes="(max-width: 768px) 90vw, 50vw"
+            priority
+          />
+          <div className="mt-4 flex gap-2.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {GALLERY.map((src, i) => (
               <button
                 key={src}
                 type="button"
                 onClick={() => setActive(i)}
-                className={`relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
-                  active === i ? "border-aqua" : "border-transparent opacity-70 hover:opacity-100"
+                className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl border-2 transition-all sm:h-20 sm:w-20 ${
+                  active === i ? "border-aqua scale-105" : "border-transparent opacity-70"
                 }`}
               >
                 <Image src={src} alt="" fill className="object-cover" sizes="80px" />
@@ -219,7 +213,7 @@ export default function ProductPage() {
             ))}
           </div>
           <VideoSlot
-            className="mt-6"
+            className="mt-5"
             label={locale === "ar" ? "فيديو المنتج" : "Product video"}
           />
         </div>
@@ -333,20 +327,20 @@ export default function ProductPage() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={add}
-              className="w-full rounded-full bg-ink py-4 text-lg font-bold text-white shadow-lg shadow-ink/20 transition-transform hover:scale-[1.02] active:scale-[0.98]"
-            >
-              {t("addToCart")}
-            </button>
+          <div className="mt-8 flex flex-col gap-2.5">
             <button
               type="button"
               onClick={buyNow}
-              className="flex w-full items-center justify-center rounded-full bg-gradient-to-r from-aqua-bright to-aqua-deep py-4 text-lg font-bold text-white shadow-lg shadow-aqua/40 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              className="flex w-full items-center justify-center rounded-full bg-gradient-to-r from-aqua-bright to-aqua-deep py-4 text-base font-bold text-white shadow-lg shadow-aqua/40 transition-transform active:scale-[0.98] sm:text-lg"
             >
               {t("buyCod")}
+            </button>
+            <button
+              type="button"
+              onClick={add}
+              className="w-full rounded-full border border-ink/15 bg-white py-3.5 text-base font-bold text-ink shadow-soft transition-transform active:scale-[0.98] sm:text-lg"
+            >
+              {t("addToCart")}
             </button>
           </div>
 
