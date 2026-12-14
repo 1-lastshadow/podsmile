@@ -108,8 +108,8 @@ body {
 }
 
 .product-stage-card {
-  transform: none !important;
-  animation: none !important;
+  /* No hard-coded transform/animation here — desktop gets 3D via md rule,
+     mobile gets float-y-mobile via mobile lock, neither needs a !important kill here */
   transform-style: flat;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow:
@@ -221,6 +221,12 @@ body {
   50% { transform: translateY(-10px); }
 }
 
+/* Mobile-only float: pure translateY, no rotateY / rotateX tilt */
+@keyframes float-y-mobile {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
 @keyframes pulse-ring {
   0% { transform: scale(0.92); opacity: 0.55; }
   70% { transform: scale(1.1); opacity: 0; }
@@ -277,7 +283,7 @@ body {
   pointer-events: none;
 }
 
-/* Hard mobile lock — kill every 3D / float / perspective tilt */
+/* Mobile lock — block 3D perspective/tilt, but KEEP vertical float */
 @media (max-width: 767.98px) {
   .product-stage {
     perspective: none !important;
@@ -285,11 +291,10 @@ body {
     transform-style: flat !important;
   }
 
-  .product-stage-card,
+  /* Mobile: float UP/DOWN only — no rotateY / rotateX tilt */
   .animate-float-3d,
   .product-stage-card.animate-float-3d {
-    transform: none !important;
-    animation: none !important;
+    animation: float-y-mobile 5.5s ease-in-out infinite !important;
     transform-style: flat !important;
   }
 
