@@ -199,18 +199,33 @@ export default function ProductPage() {
             priority
           />
           <div className="mt-4 flex gap-2.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {GALLERY.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                onClick={() => setActive(i)}
-                className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl border-2 transition-all sm:h-20 sm:w-20 ${
-                  active === i ? "border-aqua scale-105" : "border-transparent opacity-70"
-                }`}
-              >
-                <Image src={src} alt="" fill className="object-cover" sizes="80px" />
-              </button>
-            ))}
+            {GALLERY.map((src, i) => {
+              const isProduct = /pod-white|pod-blue|tablets|appliance/i.test(src);
+              return (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl border-2 bg-gradient-to-b from-white to-[#e8f7f3] transition-all sm:h-20 sm:w-20 ${
+                    active === i
+                      ? "border-aqua shadow-soft ring-2 ring-aqua/25"
+                      : "border-ink/8 opacity-80"
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    className={
+                      isProduct
+                        ? "object-contain object-center p-1.5"
+                        : "object-cover object-center"
+                    }
+                    sizes="80px"
+                  />
+                </button>
+              );
+            })}
           </div>
           <VideoSlot
             className="mt-5"

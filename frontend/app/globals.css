@@ -55,7 +55,7 @@ body {
   font-family: var(--font-arabic), var(--font-display), serif;
 }
 
-/* ——— Animated brand mark ——— */
+/* ——— Sonic brand mark (wave arcs) ——— */
 .brand-mark {
   display: inline-block;
   border-radius: 9999px;
@@ -65,42 +65,65 @@ body {
     inset 0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 
-.brand-mark-orbit {
-  position: absolute;
-  inset: 10%;
-  border-radius: 9999px;
-  border: 1px dashed rgba(13, 143, 127, 0.25);
-  animation: brand-spin 12s linear infinite;
+.brand-wave {
+  fill: none;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 0;
+  animation: brand-wave-pulse 2.4s ease-in-out infinite;
 }
 
-.brand-dot {
+.brand-wave-b { animation-delay: 0.35s; }
+.brand-wave-c { animation-delay: 0.7s; }
+
+.brand-word-waves .brand-wave {
+  stroke-dasharray: 24;
+  animation: brand-wave-slide 2.8s ease-in-out infinite;
+}
+
+@keyframes brand-wave-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes brand-wave-slide {
+  0%, 100% { stroke-dashoffset: 8; opacity: 0.55; }
+  50% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* Sonic stage ripples behind cutout product */
+.sonic-ring {
   position: absolute;
-  width: 22%;
-  height: 22%;
-  border-radius: 9999px;
   left: 50%;
-  top: 50%;
-  margin: -11% 0 0 -11%;
-  box-shadow: inset -1px -1px 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
-  animation: brand-pulse 2.8s ease-in-out infinite;
+  top: 48%;
+  width: 42%;
+  height: 42%;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(13, 143, 127, 0.28);
+  transform: translate(-50%, -50%);
+  animation: sonic-ripple 3.2s ease-out infinite;
 }
 
-.brand-dot-1 { transform: rotate(0deg) translateY(-145%); background: #0d8f7f; }
-.brand-dot-2 { transform: rotate(45deg) translateY(-145%); background: #d4a84b; animation-delay: 0.15s; }
-.brand-dot-3 { transform: rotate(90deg) translateY(-145%); background: #0d8f7f; animation-delay: 0.3s; }
-.brand-dot-4 { transform: rotate(135deg) translateY(-145%); background: #d4a84b; animation-delay: 0.45s; }
-.brand-dot-5 { transform: rotate(180deg) translateY(-145%); background: #0d8f7f; animation-delay: 0.6s; }
-.brand-dot-6 { transform: rotate(225deg) translateY(-145%); background: #d4a84b; animation-delay: 0.75s; }
-.brand-dot-7 { transform: rotate(270deg) translateY(-145%); background: #0d8f7f; animation-delay: 0.9s; }
-.brand-dot-8 { transform: rotate(315deg) translateY(-145%); background: #d4a84b; animation-delay: 1.05s; }
-
-@keyframes brand-spin {
-  to { transform: rotate(360deg); }
+.sonic-ring-2 {
+  animation-delay: 1.05s;
+  border-color: rgba(45, 212, 191, 0.28);
 }
 
-@keyframes brand-pulse {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(1.25); }
+.sonic-ring-3 {
+  animation-delay: 2.1s;
+  border-color: rgba(212, 168, 75, 0.22);
+}
+
+.sonic-wave-path {
+  animation: brand-wave-slide 3s ease-in-out infinite;
+}
+
+.sonic-wave-path-2 { animation-delay: 0.4s; }
+.sonic-wave-path-3 { animation-delay: 0.8s; }
+
+@keyframes sonic-ripple {
+  0% { width: 28%; height: 28%; opacity: 0.65; }
+  70% { opacity: 0.12; }
+  100% { width: 92%; height: 92%; opacity: 0; }
 }
 
 /* ——— 3D product stage ——— */
@@ -244,8 +267,9 @@ body {
   .reveal,
   .reveal-scroll,
   .animate-float-3d,
-  .brand-mark-orbit,
-  .brand-dot,
+  .brand-wave,
+  .sonic-ring,
+  .sonic-wave-path,
   .product-glow,
   .pulse-ring::before,
   .pulse-ring::after {
@@ -258,5 +282,9 @@ body {
   }
   .product-stage-card {
     transform: none;
+  }
+  .brand-wave,
+  .sonic-ring {
+    opacity: 0.55;
   }
 }
