@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
@@ -120,62 +121,100 @@ export function HomePage() {
     openCheckout();
   }
 
+  // ── 3D tilt (desktop mouse-move only; touch devices never fire mousemove) ──
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20;   // -10 → +10 deg
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -20;  // -10 → +10 deg
+    setTilt({ x: y, y: x });
+  };
+  const handleMouseLeave = () => setTilt({ x: 0, y: 0 });
+
   return (
     <main className="overflow-x-hidden pb-32 md:pb-0">
-      {/* HERO — mobile: brand + 3D stage first */}
-      <section className="relative min-h-[100svh] overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/pod-hero.webp"
-            alt=""
-            fill
-            priority
-            className="object-cover object-[center_28%] scale-105 opacity-90"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#f4faf8]/95 via-[#f4faf8]/75 to-[#eef4f1] md:bg-gradient-to-r md:from-[#f4faf8] md:via-[#f4faf8]/90 md:to-transparent" />
-        </div>
+      {/* ─── HERO — bulletproof mobile-first ─── */}
+      <section className="relative flex min-h-[90svh] flex-col overflow-hidden">
+        {/* Background gradient — no hero image to fight with */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#f4faf8] to-[#eef4f1]" />
+
         <SiteHeader />
 
-        {/* Mobile: flex column, fully centered. Desktop: 2-column grid */}
-        <div className="relative mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col items-center justify-center px-4 pb-28 pt-20 text-center md:grid md:grid-cols-2 md:items-center md:justify-items-stretch md:gap-10 md:px-8 md:pb-24 md:pt-28 md:text-start">
-          {/* Product stage — centered on mobile, right column on desktop */}
-          <div className="order-1 mx-auto w-full max-w-[260px] reveal reveal-delay-1 md:order-2 md:mx-0 md:max-w-md md:justify-self-end">
-            <ProductStage src="/images/pod-white.webp" priority />
-          </div>
+        {/* Content: single column centered on mobile → two columns on md+ */}
+        <div className="flex flex-1 items-center justify-center px-4 py-8 md:py-12">
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-10 md:flex-row md:items-center md:gap-16">
 
-          {/* Text content — centered on mobile, left column on desktop */}
-          <div className="order-2 mx-auto mt-4 flex w-full flex-col items-center text-center reveal md:order-1 md:mx-0 md:mt-0 md:max-w-xl md:items-start md:justify-self-start md:text-left">
-            <div className="mb-3 flex w-full justify-center md:justify-start">
-              <BrandLogo size="lg" href={undefined} />
+            {/* ── Text block ── order-2 on mobile (product shows first) */}
+            <div className="order-2 w-full md:order-1 md:flex-1">
+              <div className="mb-3 flex w-full justify-center md:justify-start">
+                <BrandLogo size="lg" href={undefined} />
+              </div>
+              <h1 className="mt-2 w-full text-center text-base leading-snug text-ink-soft reveal reveal-delay-1 sm:text-xl md:text-left">
+                {t("heroTitle")}
+              </h1>
+              <p className="mt-2 w-full text-center text-sm text-ink-mute reveal reveal-delay-2 md:text-left">
+                {t("heroSub")}
+              </p>
+              <p className="mt-5 flex w-full flex-wrap items-baseline justify-center gap-2.5 reveal reveal-delay-2 md:justify-start">
+                <span className="text-3xl font-bold text-aqua-deep">{formatAed(PRICE)}</span>
+                <span className="text-sm text-ink-mute line-through">{formatAed(COMPARE)}</span>
+                <span className="rounded-full bg-aqua/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-aqua-deep">
+                  COD
+                </span>
+              </p>
+              {/* CTA buttons */}
+              <div className="mt-8 flex w-full flex-col items-center gap-3 reveal reveal-delay-3 md:flex-row md:items-start md:justify-start">
+                <button
+                  type="button"
+                  onClick={buyKitCod}
+                  className="w-full max-w-[260px] rounded-full bg-gradient-to-r from-aqua-bright to-aqua-deep px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-aqua/35 transition active:scale-[0.98] md:w-auto md:max-w-none"
+                >
+                  {t("buyCod")}
+                </button>
+                <Link
+                  href="/product"
+                  className="w-full max-w-[260px] rounded-full border border-ink/15 bg-white/80 px-5 py-3.5 text-center text-sm font-medium text-ink-soft backdrop-blur transition md:w-auto md:max-w-none"
+                >
+                  {t("navProduct")}
+                </Link>
+              </div>
             </div>
-            <h1 className="mt-2 w-full text-center text-base leading-snug text-ink-soft sm:text-xl reveal reveal-delay-1 md:text-left">
-              {t("heroTitle")}
-            </h1>
-            <p className="mt-2 w-full text-center text-sm text-ink-mute reveal reveal-delay-2 md:text-left">{t("heroSub")}</p>
-            <p className="mt-5 flex flex-wrap items-baseline justify-center gap-2.5 reveal reveal-delay-2 md:justify-start">
-              <span className="text-3xl font-bold text-aqua-deep">{formatAed(PRICE)}</span>
-              <span className="text-sm text-ink-mute line-through">{formatAed(COMPARE)}</span>
-              <span className="rounded-full bg-aqua/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-aqua-deep">
-                COD
-              </span>
-            </p>
-            {/* CTA buttons: full-width stacked on mobile, row on sm+, left-aligned on md+ */}
-            <div className="mt-6 flex w-full flex-col items-center gap-3 reveal reveal-delay-3 sm:flex-row sm:justify-center md:justify-start">
-              <button
-                type="button"
-                onClick={buyKitCod}
-                className="w-full rounded-full bg-gradient-to-r from-aqua-bright to-aqua-deep px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-aqua/35 transition active:scale-[0.98] sm:w-auto"
+
+            {/* ── Product stage ── order-1 on mobile (shown first), right col on md+ */}
+            <div className="order-1 flex w-full justify-center md:order-2 md:flex-1">
+              <div
+                ref={stageRef}
+                onMouseMove={handleMouseMove}
+                onMouseLeave={handleMouseLeave}
+                className="hero-stage-tilt relative w-full max-w-[300px] md:max-w-none"
+                style={{
+                  transform: `perspective(1200px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+                  transition: "transform 0.3s ease",
+                }}
               >
-                {t("buyCod")}
-              </button>
-              <Link
-                href="/product"
-                className="w-full rounded-full border border-ink/15 bg-white/80 px-5 py-3.5 text-center text-sm font-medium text-ink-soft backdrop-blur transition sm:w-auto"
-              >
-                {t("navProduct")}
-              </Link>
+                {/* Ambient glow ring behind product */}
+                <div
+                  className="absolute inset-0 -z-10 rounded-full blur-3xl"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(94,234,212,0.4) 0%, rgba(94,234,212,0.2) 40%, transparent 70%)",
+                  }}
+                />
+                <ProductStage
+                  src="/images/pod-white.webp"
+                  priority
+                  className="drop-shadow-[0_40px_60px_rgba(13,143,127,0.35)]"
+                />
+                {/* Floating badge */}
+                <div className="absolute bottom-4 right-4 z-10 animate-bounce rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-aqua-deep shadow-lg backdrop-blur-sm">
+                  ✦ COD • Free Shipping
+                </div>
+              </div>
             </div>
+
           </div>
         </div>
       </section>

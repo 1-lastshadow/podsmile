@@ -283,6 +283,20 @@ body {
   pointer-events: none;
 }
 
+/* Hero tilt wrapper — 3D perspective on desktop, flat on mobile */
+.hero-stage-tilt {
+  transform-style: preserve-3d;
+}
+
+@media (max-width: 767.98px) {
+  /* Nuke any inline perspective/rotateX/rotateY from the hero tilt wrapper */
+  .hero-stage-tilt {
+    transform: none !important;
+    transition: none !important;
+    transform-style: flat !important;
+  }
+}
+
 /* Mobile lock — block 3D perspective/tilt, but KEEP vertical float */
 @media (max-width: 767.98px) {
   .product-stage {
