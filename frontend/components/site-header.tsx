@@ -18,13 +18,23 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           : "absolute inset-x-0 top-0 z-30"
       }
     >
-      <div className="relative mx-auto grid h-16 max-w-6xl grid-cols-3 items-center px-4 md:h-[4.25rem] md:px-8">
-        {/* Left */}
-        <div className="flex items-center justify-start gap-2">
+      {/*
+        Logo is absolutely centered so EN/AR (and RTL column flip)
+        never nudges the brand off-center.
+      */}
+      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-[4.25rem] md:px-8">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="pointer-events-auto">
+            <BrandLogo size="md" />
+          </div>
+        </div>
+
+        {/* Start side — lang + nav (logical start = left in LTR, right in RTL) */}
+        <div className="relative z-10 flex min-w-[5.5rem] items-center justify-start gap-2">
           <button
             type="button"
             onClick={toggleLocale}
-            className="rounded-full border border-ink/10 bg-white/80 px-2.5 py-1.5 text-[11px] font-semibold text-ink-soft shadow-soft backdrop-blur sm:px-3 sm:text-xs"
+            className="rounded-full border border-ink/10 bg-white/80 px-2.5 py-1.5 text-[11px] font-semibold text-ink-soft shadow-soft backdrop-blur sm:min-w-[4.75rem] sm:px-3 sm:text-xs"
           >
             {t("langSwitch")}
           </button>
@@ -41,13 +51,8 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           </nav>
         </div>
 
-        {/* Center logo */}
-        <div className="flex items-center justify-center">
-          <BrandLogo size="md" />
-        </div>
-
-        {/* Right */}
-        <div className="flex items-center justify-end gap-2">
+        {/* End side — cart */}
+        <div className="relative z-10 flex min-w-[5.5rem] items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -56,7 +61,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           >
             <IconCart />
             {count > 0 ? (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-aqua px-1 text-[10px] font-bold text-white">
+              <span className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-aqua px-1 text-[10px] font-bold text-white">
                 {count}
               </span>
             ) : null}

@@ -259,16 +259,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (saved === "en" || saved === "ar") setLocaleState(saved);
   }, []);
 
+  const dir = locale === "ar" ? "rtl" : "ltr";
+
   const setLocale = useCallback((l: Locale) => {
     setLocaleState(l);
     window.localStorage.setItem("Podsmile_locale", l);
+    // lang on <html> for a11y; keep html.dir = ltr so scrollbar side never flips
     document.documentElement.lang = l;
-    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.documentElement.dir = "ltr";
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+    document.documentElement.dir = "ltr";
   }, [locale]);
 
   const value = useMemo<I18nCtx>(
@@ -276,13 +279,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       locale,
       setLocale,
       toggleLocale: () => setLocale(locale === "en" ? "ar" : "en"),
-      dir: locale === "ar" ? "rtl" : "ltr",
+      dir,
       t: (key) => dict[locale][key] || dict.en[key],
     }),
-    [locale, setLocale]
+    [locale, setLocale, dir]
   );
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={value}>
+      <div className="app-shell" dir={dir} lang={locale}>
+        {children}
+      </div>
+    </Ctx.Provider>
+  );
 }
 
 export function useI18n() {
