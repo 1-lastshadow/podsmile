@@ -20,22 +20,22 @@ export function CartDrawer() {
         onClick={() => setOpen(false)}
       />
       <aside
-        className={`absolute top-0 flex h-full w-full max-w-md flex-col bg-pearl shadow-lift animate-slide-in ${
+        className={`absolute top-0 flex h-full w-full max-w-md flex-col bg-pearl shadow-lift animate-slide-in pb-[env(safe-area-inset-bottom)] ${
           dir === "rtl" ? "left-0" : "right-0"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-ink/10 px-4 py-3.5 sm:px-5 sm:py-4">
           <h2 className="font-display text-xl text-ink">{t("cart")}</h2>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="rounded-full px-3 py-1 text-sm text-ink-mute hover:bg-ink/5"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-sm text-ink-mute hover:bg-ink/5"
           >
             ✕
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
           {items.length === 0 ? (
             <p className="text-sm text-ink-mute">{t("cartEmpty")}</p>
           ) : (
@@ -89,7 +89,7 @@ export function CartDrawer() {
           )}
         </div>
 
-        <div className="border-t border-ink/10 px-5 py-4">
+        <div className="border-t border-ink/10 px-4 py-4 sm:px-5">
           <div className="mb-1 flex justify-between text-sm">
             <span className="text-ink-mute">{t("delivery")}</span>
             <span className="font-medium text-aqua">{t("free")}</span>

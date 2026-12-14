@@ -276,7 +276,11 @@ export function HomePage() {
           <Reveal delay={120}>
             <h2 className="font-display text-3xl text-ink md:text-4xl">{t("whyNoUvTitle")}</h2>
             <p className="mt-4 text-ink-mute">{t("whyNoUvBody")}</p>
-            <VideoSlot className="mt-8" label={locale === "ar" ? "فيديو التقنية" : "Technology video"} />
+            <VideoSlot
+              slot={1}
+              className="mt-8"
+              label={locale === "ar" ? "١ · فيديو التقنية" : "1 · Technology video"}
+            />
           </Reveal>
         </div>
       </section>
@@ -288,7 +292,11 @@ export function HomePage() {
           <p className="mt-3 max-w-xl text-ink-mute">{t("howSub")}</p>
         </Reveal>
         <Reveal delay={80}>
-          <VideoSlot className="mt-8" label={locale === "ar" ? "فيديو الشرح الكامل" : "Full explain video"} />
+          <VideoSlot
+            slot={2}
+            className="mt-8"
+            label={locale === "ar" ? "٢ · فيديو الشرح الكامل" : "2 · Full explain video"}
+          />
         </Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
           {[
@@ -332,8 +340,9 @@ export function HomePage() {
           </div>
           <Reveal delay={100}>
             <VideoSlot
+              slot={3}
               className="mt-10 border-pearl/20 bg-white/5 md:mt-12"
-              label={locale === "ar" ? "فيديو الخطوات" : "Steps video"}
+              label={locale === "ar" ? "٣ · فيديو الخطوات" : "3 · Steps video"}
             />
           </Reveal>
         </div>

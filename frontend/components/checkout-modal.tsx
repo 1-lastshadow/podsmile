@@ -19,32 +19,34 @@ export function CheckoutModal() {
         onClick={() => setCheckoutOpen(false)}
       />
       <div
-        className={`relative z-10 w-full max-w-md animate-rise-fast rounded-t-3xl bg-white p-5 shadow-lift sm:rounded-3xl sm:p-6 ${
+        className={`relative z-10 flex max-h-[92svh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-lift sm:max-h-[90svh] sm:rounded-3xl ${
           dir === "rtl" ? "text-right" : "text-left"
         }`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="checkout-title"
       >
-        <div className="mb-4 flex items-center justify-between">
-          <h2 id="checkout-title" className="font-display text-2xl text-ink">
+        <div className="flex shrink-0 items-center justify-between border-b border-ink/8 px-5 py-4 sm:px-6">
+          <h2 id="checkout-title" className="font-display text-xl text-ink sm:text-2xl">
             {t("checkoutTitle")}
           </h2>
           <button
             type="button"
             onClick={() => setCheckoutOpen(false)}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-mute hover:bg-ink/5"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-ink-mute hover:bg-ink/5"
             aria-label={t("closeCheckout")}
           >
             ✕
           </button>
         </div>
 
-        {items.length === 0 ? (
-          <p className="py-8 text-center text-sm text-ink-mute">{t("cartEmpty")}</p>
-        ) : (
-          <CheckoutForm compact />
-        )}
+        <div className="overflow-y-auto overscroll-contain px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-5">
+          {items.length === 0 ? (
+            <p className="py-8 text-center text-sm text-ink-mute">{t("cartEmpty")}</p>
+          ) : (
+            <CheckoutForm compact />
+          )}
+        </div>
       </div>
     </div>
   );

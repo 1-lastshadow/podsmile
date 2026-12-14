@@ -228,8 +228,9 @@ export default function ProductPage() {
             })}
           </div>
           <VideoSlot
+            slot={4}
             className="mt-5"
-            label={locale === "ar" ? "فيديو المنتج" : "Product video"}
+            label={locale === "ar" ? "٤ · فيديو المنتج" : "4 · Product video"}
           />
         </div>
 
@@ -243,15 +244,19 @@ export default function ProductPage() {
             <span className="text-sm font-medium text-ink-soft">{t("reviewsCount")}</span>
           </div>
 
-          <h1 className="font-display text-4xl leading-tight text-ink md:text-5xl">
+          <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl md:text-5xl">
             {t("brand")}™ Ultrasonic Cleaner
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-ink-mute">{t("heroTitle")}</p>
+          <p className="mt-3 text-base leading-relaxed text-ink-mute sm:mt-4 sm:text-lg">
+            {t("heroTitle")}
+          </p>
 
-          <div className="mt-6 flex items-end gap-3">
-            <span className="text-4xl font-bold text-ink">{formatAed(PRICE)}</span>
-            <span className="mb-1 text-xl text-ink-mute line-through">{formatAed(COMPARE)}</span>
-            <span className="mb-2 ml-2 rounded-md bg-aqua/10 px-2 py-1 text-xs font-bold uppercase tracking-wider text-aqua">
+          <div className="mt-5 flex flex-wrap items-end gap-2 sm:mt-6 sm:gap-3">
+            <span className="text-3xl font-bold text-ink sm:text-4xl">{formatAed(PRICE)}</span>
+            <span className="mb-1 text-lg text-ink-mute line-through sm:text-xl">
+              {formatAed(COMPARE)}
+            </span>
+            <span className="mb-1.5 rounded-md bg-aqua/10 px-2 py-1 text-xs font-bold uppercase tracking-wider text-aqua">
               Sale
             </span>
           </div>
@@ -311,15 +316,15 @@ export default function ProductPage() {
           </div>
 
           <div
-            className={`mt-8 rounded-2xl border-2 p-4 transition-all ${
+            className={`mt-6 rounded-2xl border-2 p-3.5 transition-all sm:mt-8 sm:p-4 ${
               upsellAdded ? "border-aqua bg-aqua/5" : "border-ink/10 bg-white"
             }`}
           >
-            <div className="flex items-center gap-4">
-              <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl">
+            <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-4">
+              <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl sm:h-16 sm:w-16">
                 <Image src="/images/tablets.webp" alt="Tablets" fill className="object-cover" sizes="64px" />
               </div>
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <h4 className="text-sm font-bold text-ink md:text-base">{t("upsellTitle")}</h4>
                 <p className="mt-1 text-xs text-ink-mute">{t("upsellDesc")}</p>
                 <p className="mt-1 text-sm font-bold text-aqua">{t("upsellPrice")}</p>
@@ -327,8 +332,8 @@ export default function ProductPage() {
               <button
                 type="button"
                 onClick={() => setUpsellAdded(!upsellAdded)}
-                className={`flex h-10 w-24 items-center justify-center rounded-full text-sm font-bold transition-all ${
-                  upsellAdded ? "bg-aqua text-white" : "bg-ink/5 text-ink hover:bg-ink/10"
+                className={`flex h-11 w-full items-center justify-center rounded-full text-sm font-bold transition-all sm:h-10 sm:w-24 sm:shrink-0 ${
+                  upsellAdded ? "bg-aqua text-white" : "bg-ink/5 text-ink"
                 }`}
               >
                 {upsellAdded ? (
@@ -391,8 +396,8 @@ export default function ProductPage() {
       </div>
 
       {/* Trust strip */}
-      <section className="border-y border-ink/8 bg-white/60">
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-2 md:grid-cols-4 md:px-8">
+      <section className="border-y border-ink/8 bg-white/70">
+        <div className="mx-auto flex max-w-6xl gap-3 overflow-x-auto px-4 py-5 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-8 md:py-8">
           {[
             [IconWave, t("trust1")],
             [IconTruck, t("trust2")],
@@ -401,8 +406,13 @@ export default function ProductPage() {
           ].map(([Icon, label], i) => {
             const I = Icon as typeof IconWave;
             return (
-              <div key={i} className="flex items-center gap-3 text-sm font-medium text-ink-soft">
-                <I className="text-aqua" />
+              <div
+                key={i}
+                className="flex min-w-[70%] shrink-0 items-center gap-3 rounded-2xl bg-aqua/5 px-4 py-3 text-sm font-medium text-ink-soft sm:min-w-[45%] md:min-w-0"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-aqua shadow-soft">
+                  <I />
+                </span>
                 <span>{label as string}</span>
               </div>
             );
@@ -412,16 +422,16 @@ export default function ProductPage() {
 
       {/* Problem / solution */}
       <section className="section-pad">
-        <h2 className="font-display text-3xl text-ink md:text-5xl">{t("problemTitle")}</h2>
-        <p className="mt-4 max-w-2xl text-ink-mute">{t("problemBody")}</p>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-5xl">{t("problemTitle")}</h2>
+        <p className="mt-3 max-w-2xl text-sm text-ink-mute sm:mt-4 sm:text-base">{t("problemBody")}</p>
+        <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
           {[
             [t("problem"), t("problemText")],
             [t("solution"), t("solutionText")],
             [t("result"), t("resultText")],
           ].map(([title, body]) => (
-            <div key={title} className="border-t border-aqua/40 pt-5">
-              <h3 className="font-display text-xl text-ink">{title}</h3>
+            <div key={title} className="rounded-2xl border border-aqua/20 bg-white/60 p-4 shadow-soft sm:p-5">
+              <h3 className="font-display text-lg text-ink sm:text-xl">{title}</h3>
               <p className="mt-2 text-sm text-ink-mute">{body}</p>
             </div>
           ))}
@@ -429,25 +439,31 @@ export default function ProductPage() {
       </section>
 
       {/* What it cleans */}
-      <section className="overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-10 md:grid-cols-2 md:px-8 md:py-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] shadow-lift">
-            <Image src="/images/lifestyle.webp" alt="" fill className="object-cover" sizes="50vw" />
+      <section className="overflow-hidden px-4 py-10 md:px-8 md:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-2 md:gap-10">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.25rem] shadow-lift sm:rounded-[1.6rem]">
+            <Image
+              src="/images/lifestyle.webp"
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(max-width:768px) 100vw, 50vw"
+            />
           </div>
           <div>
-            <h2 className="font-display text-3xl text-ink md:text-4xl">{t("cleansTitle")}</h2>
-            <p className="mt-3 text-ink-mute">{t("cleansBody")}</p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("cleansTitle")}</h2>
+            <p className="mt-3 text-sm text-ink-mute sm:text-base">{t("cleansBody")}</p>
+            <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:mt-8 sm:grid-cols-2 sm:gap-3">
               {cleans.map((item) => (
                 <li
                   key={item}
-                  className="border-l-2 border-gold/70 pl-4 text-ink-soft rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-4"
+                  className="rounded-xl border-s-2 border-gold bg-white/70 px-4 py-3 text-sm text-ink-soft shadow-soft"
                 >
                   {item}
                 </li>
               ))}
             </ul>
-            <div className="relative mt-8 h-40 w-40 overflow-hidden rounded-2xl shadow-soft">
+            <div className="relative mt-6 h-32 w-32 overflow-hidden rounded-2xl shadow-soft sm:mt-8 sm:h-40 sm:w-40">
               <Image src="/images/appliance.webp" alt="" fill className="object-cover" sizes="160px" />
             </div>
           </div>
@@ -456,20 +472,21 @@ export default function ProductPage() {
 
       {/* Tech + why no UV */}
       <section className="border-y border-ink/8 bg-white/40">
-        <div className="section-pad grid gap-12 md:grid-cols-2">
+        <div className="section-pad grid gap-8 md:grid-cols-2 md:gap-12">
           <div>
-            <h2 className="font-display text-3xl text-ink md:text-4xl">{t("techTitle")}</h2>
-            <p className="mt-4 text-ink-mute">{t("techBody")}</p>
-            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[1.4rem] shadow-soft">
-              <Image src="/images/pod-tank.webp" alt="" fill className="object-cover" sizes="50vw" />
+            <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("techTitle")}</h2>
+            <p className="mt-3 text-sm text-ink-mute sm:mt-4 sm:text-base">{t("techBody")}</p>
+            <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-[1.25rem] shadow-soft sm:mt-8 sm:rounded-[1.4rem]">
+              <Image src="/images/pod-tank.webp" alt="" fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" />
             </div>
           </div>
           <div>
-            <h2 className="font-display text-3xl text-ink md:text-4xl">{t("whyNoUvTitle")}</h2>
-            <p className="mt-4 text-ink-mute">{t("whyNoUvBody")}</p>
+            <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("whyNoUvTitle")}</h2>
+            <p className="mt-3 text-sm text-ink-mute sm:mt-4 sm:text-base">{t("whyNoUvBody")}</p>
             <VideoSlot
-              className="mt-8"
-              label={locale === "ar" ? "فيديو التقنية" : "Technology video"}
+              slot={5}
+              className="mt-6 sm:mt-8"
+              label={locale === "ar" ? "٥ · فيديو التقنية" : "5 · Technology video"}
             />
           </div>
         </div>
@@ -477,19 +494,20 @@ export default function ProductPage() {
 
       {/* How it works */}
       <section id="how" className="section-pad">
-        <h2 className="font-display text-3xl text-ink md:text-5xl">{t("howTitle")}</h2>
-        <p className="mt-3 max-w-xl text-ink-mute">{t("howSub")}</p>
+        <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-5xl">{t("howTitle")}</h2>
+        <p className="mt-3 max-w-xl text-sm text-ink-mute sm:text-base">{t("howSub")}</p>
         <VideoSlot
-          className="mt-8"
-          label={locale === "ar" ? "فيديو الشرح الكامل" : "Full explain video"}
+          slot={6}
+          className="mt-6 sm:mt-8"
+          label={locale === "ar" ? "٦ · فيديو الشرح الكامل" : "6 · Full explain video"}
         />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-6">
           {[
             [t("stepWave"), t("stepWaveBody")],
             [t("stepCavitation"), t("stepCavitationBody")],
             [t("stepMicro"), t("stepMicroBody")],
           ].map(([title, body], i) => (
-            <div key={title} className="rounded-[1.25rem] bg-white/70 p-6 shadow-soft">
+            <div key={title} className="rounded-[1.25rem] bg-white/80 p-5 shadow-soft">
               <p className="font-display text-3xl text-aqua/40">0{i + 1}</p>
               <h3 className="mt-2 font-semibold text-ink">{title}</h3>
               <p className="mt-2 text-sm text-ink-mute">{body}</p>
@@ -500,9 +518,9 @@ export default function ProductPage() {
 
       {/* 4 steps */}
       <section className="border-y border-ink/8 bg-ink text-pearl">
-        <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-          <h2 className="font-display text-3xl md:text-5xl">{t("stepsTitle")}</h2>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:px-8 md:py-28">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-5xl">{t("stepsTitle")}</h2>
+          <div className="mt-8 grid grid-cols-2 gap-4 lg:mt-12 lg:grid-cols-4 lg:gap-8">
             {[
               [t("step1"), t("step1Body"), "/images/pod-tank.webp"],
               [t("step2"), t("step2Body"), "/images/step-drop.webp"],
@@ -510,26 +528,27 @@ export default function ProductPage() {
               [t("step4"), t("step4Body"), "/images/appliance.webp"],
             ].map(([title, body, img], i) => (
               <div key={title}>
-                <div className="relative mb-4 aspect-square overflow-hidden rounded-[1.2rem]">
-                  <Image src={img} alt="" fill className="object-cover" sizes="25vw" />
+                <div className="relative mb-3 aspect-square overflow-hidden rounded-[1.1rem]">
+                  <Image src={img} alt="" fill className="object-cover" sizes="40vw" />
                 </div>
-                <p className="text-sm text-aqua-bright">0{i + 1}</p>
-                <h3 className="mt-1 text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm text-pearl/70">{body}</p>
+                <p className="text-xs text-aqua-bright sm:text-sm">0{i + 1}</p>
+                <h3 className="mt-1 text-sm font-semibold sm:text-lg">{title}</h3>
+                <p className="mt-1 text-xs text-pearl/70 sm:text-sm">{body}</p>
               </div>
             ))}
           </div>
           <VideoSlot
-            className="mt-12 border-pearl/20 bg-white/5"
-            label={locale === "ar" ? "فيديو الخطوات" : "Steps video"}
+            slot={7}
+            className="mt-10 border-pearl/20 bg-white/5 md:mt-12"
+            label={locale === "ar" ? "٧ · فيديو الخطوات" : "7 · Steps video"}
           />
         </div>
       </section>
 
       {/* Colors */}
       <section className="section-pad">
-        <h2 className="font-display text-3xl text-ink md:text-4xl">{t("colorsTitle")}</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("colorsTitle")}</h2>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 md:mt-10 md:gap-6">
           {[
             { name: t("colorWhite"), img: "/images/pod-white.webp", sku: "ULTRA-POD-KIT-WHITE" },
             { name: t("colorBlue"), img: "/images/pod-blue.webp", sku: "ULTRA-POD-KIT-BLUE" },
@@ -546,20 +565,22 @@ export default function ProductPage() {
                   color: c.name,
                 })
               }
-              className="group overflow-hidden rounded-[1.6rem] bg-white/70 text-start shadow-soft transition hover:shadow-lift"
+              className="group overflow-hidden rounded-[1.25rem] bg-gradient-to-b from-white to-[#eef9f5] text-start shadow-soft sm:rounded-[1.6rem]"
             >
               <div className="relative aspect-square">
                 <Image
                   src={c.img}
                   alt={c.name}
                   fill
-                  className="object-cover transition group-hover:scale-[1.02]"
-                  sizes="50vw"
+                  className="object-contain object-center p-4 transition group-hover:scale-[1.03]"
+                  sizes="(max-width:640px) 100vw, 50vw"
                 />
               </div>
-              <div className="flex items-center justify-between px-5 py-4">
+              <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4">
                 <span className="font-medium text-ink">{c.name}</span>
-                <span className="text-sm text-aqua-deep">{t("addToCart")}</span>
+                <span className="rounded-full bg-aqua/10 px-3 py-1 text-xs font-semibold text-aqua-deep sm:text-sm">
+                  {t("addToCart")}
+                </span>
               </div>
             </button>
           ))}
@@ -568,10 +589,10 @@ export default function ProductPage() {
 
       {/* Kit + specs */}
       <section id="details" className="border-y border-ink/8 bg-white/40">
-        <div className="section-pad grid gap-14 md:grid-cols-2">
+        <div className="section-pad grid gap-10 md:grid-cols-2 md:gap-14">
           <div>
-            <h2 className="font-display text-3xl text-ink md:text-4xl">{t("kitTitle")}</h2>
-            <ul className="mt-8 space-y-3 text-ink-soft">
+            <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("kitTitle")}</h2>
+            <ul className="mt-6 space-y-3 text-sm text-ink-soft sm:mt-8 sm:text-base">
               {(locale === "ar"
                 ? [
                     "١× جهاز بودسمايل فوق صوتي",
@@ -592,13 +613,13 @@ export default function ProductPage() {
                 </li>
               ))}
             </ul>
-            <div className="relative mt-8 aspect-square max-w-sm overflow-hidden rounded-[1.4rem] shadow-soft">
-              <Image src="/images/tablets.webp" alt="" fill className="object-cover" sizes="400px" />
+            <div className="relative mt-6 aspect-square max-w-xs overflow-hidden rounded-[1.25rem] shadow-soft sm:mt-8 sm:max-w-sm sm:rounded-[1.4rem]">
+              <Image src="/images/tablets.webp" alt="" fill className="object-cover" sizes="320px" />
             </div>
           </div>
           <div>
-            <h2 className="font-display text-3xl text-ink md:text-4xl">{t("specsTitle")}</h2>
-            <dl className="mt-8 space-y-4 text-sm">
+            <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("specsTitle")}</h2>
+            <dl className="mt-6 space-y-3 text-sm sm:mt-8 sm:space-y-4">
               {[
                 ["Frequency", "42,000 Hz", "التردد", "42,000 هرتز"],
                 ["Tank", "Stainless · ~150ml", "الخزان", "ستانلس · ~150مل"],
@@ -619,13 +640,13 @@ export default function ProductPage() {
 
       {/* Dentists */}
       <section className="section-pad">
-        <h2 className="font-display text-3xl text-ink md:text-4xl">{t("dentistsTitle")}</h2>
-        <p className="mt-3 text-ink-mute">{t("dentistsSub")}</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-6">
+        <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("dentistsTitle")}</h2>
+        <p className="mt-3 text-sm text-ink-mute sm:text-base">{t("dentistsSub")}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-6">
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}
-              className="flex h-28 w-28 flex-col items-center justify-center rounded-full border border-dashed border-ink/20 bg-white/50 text-center text-[10px] uppercase tracking-wider text-ink-mute"
+              className="flex h-20 w-20 flex-col items-center justify-center rounded-full border border-dashed border-ink/20 bg-white/50 text-center text-[9px] uppercase tracking-wider text-ink-mute sm:h-28 sm:w-28 sm:text-[10px]"
             >
               {locale === "ar" ? "صورة طبيب" : "Clinician photo"}
             </div>
@@ -636,11 +657,13 @@ export default function ProductPage() {
       {/* Reviews */}
       <section id="reviews" className="border-y border-ink/8 bg-white/40">
         <div className="section-pad">
-          <h2 className="font-display text-3xl text-ink md:text-5xl">{t("reviewsTitle")}</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-5xl">{t("reviewsTitle")}</h2>
+          <div className="mt-6 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-6">
             {REVIEWS.map((r) => (
-              <blockquote key={r.nameEn} className="rounded-[1.4rem] bg-pearl p-6 shadow-soft">
-                <p className="text-ink-soft">“{locale === "ar" ? r.textAr : r.textEn}”</p>
+              <blockquote key={r.nameEn} className="rounded-[1.25rem] bg-pearl p-5 shadow-soft sm:rounded-[1.4rem] sm:p-6">
+                <p className="text-sm text-ink-soft sm:text-base">
+                  “{locale === "ar" ? r.textAr : r.textEn}”
+                </p>
                 <footer className="mt-4 text-sm font-medium text-ink">
                   {locale === "ar" ? r.nameAr : r.nameEn}
                 </footer>
@@ -652,14 +675,14 @@ export default function ProductPage() {
 
       {/* FAQ */}
       <section id="faq" className="section-pad">
-        <h2 className="font-display text-3xl text-ink md:text-5xl">{t("faqTitle")}</h2>
-        <div className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+        <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-5xl">{t("faqTitle")}</h2>
+        <div className="mt-6 divide-y divide-ink/10 border-y border-ink/10 md:mt-10">
           {FAQS.map((f) => (
-            <details key={f.qEn} className="group py-5">
-              <summary className="cursor-pointer list-none font-medium text-ink">
-                <span className="flex items-center justify-between gap-4">
+            <details key={f.qEn} className="group py-4 md:py-5">
+              <summary className="cursor-pointer list-none text-sm font-medium text-ink sm:text-base">
+                <span className="flex items-center justify-between gap-3">
                   {locale === "ar" ? f.qAr : f.qEn}
-                  <span className="text-aqua transition group-open:rotate-45">+</span>
+                  <span className="shrink-0 text-aqua transition group-open:rotate-45">+</span>
                 </span>
               </summary>
               <p className="mt-3 max-w-3xl text-sm text-ink-mute">
@@ -671,23 +694,23 @@ export default function ProductPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="mx-auto max-w-6xl px-5 pb-24 md:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-aqua-bright via-aqua-deep to-ink px-8 py-12 text-pearl shadow-lift md:px-14 md:py-16">
+      <section className="mx-auto max-w-6xl px-4 pb-28 md:px-8 md:pb-24">
+        <div className="relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-aqua-bright via-aqua-deep to-ink px-5 py-10 text-pearl shadow-lift sm:rounded-[2rem] sm:px-8 sm:py-12 md:px-14 md:py-16">
           <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-aqua-bright/30 blur-3xl" />
-          <p className="relative font-display text-3xl md:text-5xl">{t("ctaTitle")}</p>
-          <p className="relative mt-4 max-w-lg text-pearl/80">{t("ctaBody")}</p>
-          <div className="relative mt-8 flex flex-wrap gap-3">
+          <p className="relative font-display text-2xl sm:text-3xl md:text-5xl">{t("ctaTitle")}</p>
+          <p className="relative mt-3 max-w-lg text-sm text-pearl/80 sm:mt-4 sm:text-base">{t("ctaBody")}</p>
+          <div className="relative mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap">
             <button
               type="button"
               onClick={add}
-              className="rounded-full bg-pearl px-7 py-3.5 text-sm font-semibold text-ink transition hover:scale-[1.03]"
+              className="rounded-full bg-pearl px-7 py-3.5 text-sm font-semibold text-ink"
             >
               {t("addToCart")} — {formatAed(PRICE)}
             </button>
             <button
               type="button"
               onClick={buyNow}
-              className="rounded-full border border-pearl/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-pearl backdrop-blur transition hover:bg-white/20"
+              className="rounded-full border border-pearl/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-pearl backdrop-blur"
             >
               {t("buyCod")}
             </button>
