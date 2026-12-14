@@ -137,14 +137,14 @@ export function HomePage() {
         </div>
         <SiteHeader />
 
-        <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center px-4 pb-28 pt-20 md:grid md:grid-cols-2 md:items-center md:gap-10 md:px-8 md:pb-24 md:pt-28">
-          {/* Mobile 3D stage — always visible */}
-          <div className="order-1 w-full max-w-[280px] reveal reveal-delay-1 md:order-2 md:max-w-md">
-            <ProductStage src="/images/pod-white.webp" priority />
+        <div className="relative mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col items-center justify-center px-4 pb-28 pt-20 text-center md:grid md:grid-cols-2 md:items-center md:justify-items-stretch md:gap-10 md:px-8 md:pb-24 md:pt-28 md:text-start">
+          {/* Mobile 3D stage — always visible, truly centered */}
+          <div className="order-1 mx-auto flex w-full max-w-[280px] justify-center reveal reveal-delay-1 md:order-2 md:mx-0 md:max-w-md md:justify-self-end">
+            <ProductStage src="/images/pod-white.webp" priority className="mx-auto" />
           </div>
 
-          <div className="order-2 mt-4 w-full max-w-xl text-center reveal md:order-1 md:mt-0 md:text-start">
-            <div className="mb-3 flex justify-center md:justify-start">
+          <div className="order-2 mx-auto mt-4 flex w-full max-w-xl flex-col items-center reveal md:order-1 md:mx-0 md:mt-0 md:items-start md:justify-self-start">
+            <div className="mb-3 flex w-full justify-center md:justify-start">
               <BrandLogo size="lg" href={undefined} />
             </div>
             <h1 className="mt-2 text-base leading-snug text-ink-soft sm:text-xl reveal reveal-delay-1">

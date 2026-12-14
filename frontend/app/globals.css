@@ -55,7 +55,7 @@ body {
   font-family: var(--font-arabic), var(--font-display), serif;
 }
 
-/* ——— Sonic brand mark (wave arcs) ——— */
+/* ——— Clean brand mark (soft pod orb) ——— */
 .brand-mark {
   display: inline-block;
   border-radius: 9999px;
@@ -63,31 +63,6 @@ body {
   box-shadow:
     0 4px 14px rgba(13, 143, 127, 0.22),
     inset 0 0 0 1px rgba(255, 255, 255, 0.7);
-}
-
-.brand-wave {
-  fill: none;
-  stroke-dasharray: 48;
-  stroke-dashoffset: 0;
-  animation: brand-wave-pulse 2.4s ease-in-out infinite;
-}
-
-.brand-wave-b { animation-delay: 0.35s; }
-.brand-wave-c { animation-delay: 0.7s; }
-
-.brand-word-waves .brand-wave {
-  stroke-dasharray: 24;
-  animation: brand-wave-slide 2.8s ease-in-out infinite;
-}
-
-@keyframes brand-wave-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-
-@keyframes brand-wave-slide {
-  0%, 100% { stroke-dashoffset: 8; opacity: 0.55; }
-  50% { stroke-dashoffset: 0; opacity: 1; }
 }
 
 /* Sonic stage ripples behind cutout product */
@@ -113,13 +88,6 @@ body {
   border-color: rgba(212, 168, 75, 0.22);
 }
 
-.sonic-wave-path {
-  animation: brand-wave-slide 3s ease-in-out infinite;
-}
-
-.sonic-wave-path-2 { animation-delay: 0.4s; }
-.sonic-wave-path-3 { animation-delay: 0.8s; }
-
 @keyframes sonic-ripple {
   0% { width: 28%; height: 28%; opacity: 0.65; }
   70% { opacity: 0.12; }
@@ -136,14 +104,21 @@ body {
 }
 
 .product-stage-card {
-  transform: rotateY(-10deg) rotateX(6deg);
+  /* Flat on phones so the stage reads truly centered */
+  transform: none;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow:
     0 28px 55px -14px rgba(12, 31, 28, 0.28),
     0 0 0 1px rgba(255, 255, 255, 0.45) inset;
 }
 
-@media (hover: hover) {
+@media (min-width: 768px) {
+  .product-stage-card {
+    transform: rotateY(-10deg) rotateX(6deg);
+  }
+}
+
+@media (hover: hover) and (min-width: 768px) {
   .product-stage:hover .product-stage-card {
     transform: rotateY(0deg) rotateX(0deg) scale(1.03);
   }
@@ -267,9 +242,7 @@ body {
   .reveal,
   .reveal-scroll,
   .animate-float-3d,
-  .brand-wave,
   .sonic-ring,
-  .sonic-wave-path,
   .product-glow,
   .pulse-ring::before,
   .pulse-ring::after {
@@ -283,7 +256,6 @@ body {
   .product-stage-card {
     transform: none;
   }
-  .brand-wave,
   .sonic-ring {
     opacity: 0.55;
   }

@@ -123,7 +123,7 @@ const dict = {
     privacyPolicy: "Privacy policy",
     closeCheckout: "Close",
     unlockedFreeDelivery: "You unlocked free UAE delivery",
-    langSwitch: "العربية",
+    langSwitch: "AR",
   },
   ar: {
     brand: "Podsmile",
@@ -235,7 +235,7 @@ const dict = {
     privacyPolicy: "سياسة الخصوصية",
     closeCheckout: "إغلاق",
     unlockedFreeDelivery: "لقد حصلت على توصيل مجاني داخل الإمارات",
-    langSwitch: "English",
+    langSwitch: "EN",
   },
 } as const;
 

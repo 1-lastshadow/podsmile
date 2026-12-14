@@ -194,7 +194,7 @@ export default function ProductPage() {
         <div className="relative self-start md:sticky md:top-24">
           <ProductStage
             src={active === 0 ? mainImage : GALLERY[active]}
-            className="max-w-none"
+            className="mx-auto max-w-none"
             sizes="(max-width: 768px) 90vw, 50vw"
             priority
           />
