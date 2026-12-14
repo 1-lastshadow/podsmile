@@ -9,6 +9,7 @@ import { useI18n } from "@/lib/i18n";
 export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const { t, locale, toggleLocale } = useI18n();
   const { count, setOpen, openCheckout, items } = useCart();
+  // Always two Latin letters — never full Arabic/English labels
   const langLabel = locale === "en" ? "AR" : "EN";
 
   return (
@@ -20,23 +21,23 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
       }
     >
       {/*
-        Logo is absolutely centered so EN/AR (and RTL column flip)
-        never nudges the brand off-center.
+        Logo is absolutely centered on the full header bar (viewport-centered).
+        Side rails share equal min-widths so empty/chrome sides stay balanced.
       */}
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-[4.25rem] md:px-8">
-        <div className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] flex h-full items-center justify-center">
           <div className="pointer-events-auto">
             <BrandLogo size="md" />
           </div>
         </div>
 
-        {/* Start side — lang + nav (logical start = left in LTR, right in RTL) */}
-        <div className="relative z-10 flex min-w-[3.25rem] items-center justify-start gap-2">
+        {/* Start rail */}
+        <div className="relative z-10 flex min-w-[4.75rem] items-center justify-start gap-2">
           <button
             type="button"
             onClick={toggleLocale}
             aria-label={locale === "en" ? "Switch to Arabic" : "Switch to English"}
-            className="inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-full border border-ink/10 bg-white/85 px-2.5 text-[11px] font-bold tracking-wide text-ink shadow-soft backdrop-blur transition hover:border-aqua/30 hover:text-aqua-deep"
+            className="inline-flex h-8 w-10 shrink-0 items-center justify-center rounded-full border border-ink/10 bg-white/85 text-[11px] font-bold tracking-[0.08em] text-ink shadow-soft backdrop-blur transition hover:border-aqua/30 hover:text-aqua-deep"
           >
             {langLabel}
           </button>
@@ -53,12 +54,12 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           </nav>
         </div>
 
-        {/* End side — cart */}
-        <div className="relative z-10 flex min-w-[3.25rem] items-center justify-end gap-2">
+        {/* End rail — same min-width as start */}
+        <div className="relative z-10 flex min-w-[4.75rem] items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="relative rounded-full border border-ink/10 bg-white/80 p-2.5 text-ink shadow-soft backdrop-blur"
+            className="relative shrink-0 rounded-full border border-ink/10 bg-white/80 p-2.5 text-ink shadow-soft backdrop-blur"
             aria-label={t("cart")}
           >
             <IconCart />
@@ -74,7 +75,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
               if (items.length > 0) openCheckout();
               else setOpen(true);
             }}
-            className="hidden rounded-full bg-gradient-to-r from-aqua-bright to-aqua-deep px-4 py-2 text-sm font-semibold text-white shadow-md shadow-aqua/25 sm:inline-flex"
+            className="hidden rounded-full bg-gradient-to-r from-aqua-bright to-aqua-deep px-4 py-2 text-sm font-semibold text-white shadow-md shadow-aqua/25 lg:inline-flex"
           >
             {t("orderCod")}
           </button>

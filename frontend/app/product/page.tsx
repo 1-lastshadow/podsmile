@@ -190,15 +190,15 @@ export default function ProductPage() {
       <SiteHeader solid />
 
       {/* BUY BOX */}
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-6 md:grid-cols-[1.2fr_1fr] md:gap-12 md:px-8 md:py-12">
-        <div className="relative self-start md:sticky md:top-24">
+      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-6 md:grid-cols-[1.2fr_1fr] md:gap-12 md:px-8 md:py-12">
+        <div className="relative mx-auto w-full max-w-lg self-start md:max-w-none md:sticky md:top-24">
           <ProductStage
             src={active === 0 ? mainImage : GALLERY[active]}
-            className="mx-auto max-w-none"
-            sizes="(max-width: 768px) 90vw, 50vw"
+            className="mx-auto w-full max-w-none"
+            sizes="(max-width: 768px) 100vw, 50vw"
             priority
           />
-          <div className="mt-4 flex gap-2.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="mt-4 flex w-full justify-center gap-2.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {GALLERY.map((src, i) => {
               const isProduct = /pod-white|pod-blue|tablets|appliance/i.test(src);
               return (
@@ -229,7 +229,7 @@ export default function ProductPage() {
           </div>
           <VideoSlot
             slot={4}
-            className="mt-5"
+            className="mt-5 w-full"
             label={locale === "ar" ? "٤ · فيديو المنتج" : "4 · Product video"}
           />
         </div>

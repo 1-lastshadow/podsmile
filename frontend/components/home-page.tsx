@@ -228,9 +228,9 @@ export function HomePage() {
       <section className="overflow-hidden px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-10">
           <Reveal>
-            <div className="product-stage relative aspect-[4/3] w-full overflow-hidden rounded-[1.4rem]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.4rem] shadow-soft">
               <div className="product-glow absolute inset-6 opacity-60" />
-              <div className="product-stage-card relative h-full w-full overflow-hidden rounded-[1.4rem]">
+              <div className="relative h-full w-full overflow-hidden rounded-[1.4rem]">
                 <Image
                   src="/images/lifestyle.webp"
                   alt=""
@@ -267,8 +267,8 @@ export function HomePage() {
           <Reveal>
             <h2 className="font-display text-3xl text-ink md:text-4xl">{t("techTitle")}</h2>
             <p className="mt-4 text-ink-mute">{t("techBody")}</p>
-            <div className="product-stage relative mt-8 aspect-[4/3] overflow-hidden rounded-[1.4rem]">
-              <div className="product-stage-card animate-float-3d relative h-full w-full overflow-hidden rounded-[1.4rem]">
+            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[1.4rem] shadow-soft">
+              <div className="relative h-full w-full overflow-hidden rounded-[1.4rem]">
                 <Image src="/images/pod-tank.webp" alt="" fill className="object-cover" sizes="50vw" />
               </div>
             </div>
@@ -370,14 +370,10 @@ export function HomePage() {
                     color: c.name,
                   })
                 }
-                className="product-stage group w-full text-start"
+                className="group relative w-full text-start"
               >
                 <div className="product-glow absolute inset-3 rounded-full opacity-70" />
-                <div
-                  className={`product-stage-card relative overflow-hidden rounded-[1.4rem] bg-white/85 shadow-soft ${
-                    i === 1 ? "[transform:rotateY(8deg)_rotateX(4deg)]" : ""
-                  }`}
-                >
+                <div className="relative overflow-hidden rounded-[1.4rem] bg-white/85 shadow-soft">
                   <div className="relative aspect-square">
                     <Image
                       src={c.img}

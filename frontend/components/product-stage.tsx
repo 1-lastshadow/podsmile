@@ -15,12 +15,12 @@ type Props = {
 
 const CUTOUT_HINT = /pod-white|pod-blue|tablets|appliance/i;
 
-/** Floating 3D product stage with sonic wave backdrop — cutout-ready */
+/** Product stage — flat & centered on mobile; soft 3D only from md up */
 export function ProductStage({
   src,
   alt = "Podsmile pod",
   className = "",
-  sizes = "(max-width: 768px) 80vw, 420px",
+  sizes = "(max-width: 768px) 92vw, 420px",
   priority,
   fit,
 }: Props) {
@@ -29,7 +29,8 @@ export function ProductStage({
   return (
     <div className={`product-stage relative mx-auto w-full max-w-sm ${className}`}>
       <div className="product-glow absolute inset-[6%] rounded-full opacity-95" />
-      <div className="pulse-ring relative mx-auto aspect-square w-[92%]">
+      {/* Full width of parent — no asymmetric 92% inset that fights centering */}
+      <div className="pulse-ring relative mx-auto aspect-square w-full">
         <div
           className={`product-stage-card animate-float-3d relative h-full w-full overflow-hidden rounded-[1.75rem] ring-1 ring-white/80 ${
             mode === "contain"
