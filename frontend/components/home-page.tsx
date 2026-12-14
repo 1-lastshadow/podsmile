@@ -144,18 +144,18 @@ export function HomePage() {
         <SiteHeader />
 
         {/* Content: single column centered on mobile → two columns on md+ */}
-        <div className="flex flex-1 items-center justify-center px-4 py-8 md:py-12">
-          <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-10 md:flex-row md:items-center md:gap-16">
+        <div className="flex flex-1 items-center justify-center overflow-x-hidden px-4 py-8 md:py-12">
+          <div className="mx-auto flex w-full min-w-0 max-w-6xl flex-col items-center gap-10 md:flex-row md:items-center md:gap-16">
 
             {/* ── Text block ── order-2 on mobile (product shows first) */}
-            <div className="order-2 w-full md:order-1 md:flex-1">
+            <div className="order-2 w-full min-w-0 md:order-1 md:flex-1">
               <div className="mb-3 flex w-full justify-center md:justify-start">
                 <BrandLogo size="lg" href={undefined} />
               </div>
-              <h1 className="mt-2 w-full text-center text-base leading-snug text-ink-soft reveal reveal-delay-1 sm:text-xl md:text-left">
+              <h1 className="mt-2 w-full break-words text-balance text-center text-base leading-snug text-ink-soft reveal reveal-delay-1 sm:text-xl md:text-left">
                 {t("heroTitle")}
               </h1>
-              <p className="mt-2 w-full text-center text-sm text-ink-mute reveal reveal-delay-2 md:text-left">
+              <p className="mt-2 w-full break-words text-center text-sm text-ink-mute reveal reveal-delay-2 md:text-left">
                 {t("heroSub")}
               </p>
               <p className="mt-5 flex w-full flex-wrap items-baseline justify-center gap-2.5 reveal reveal-delay-2 md:justify-start">
@@ -184,12 +184,12 @@ export function HomePage() {
             </div>
 
             {/* ── Product stage ── order-1 on mobile (shown first), right col on md+ */}
-            <div className="order-1 flex w-full justify-center md:order-2 md:flex-1">
+            <div className="order-1 flex w-full min-w-0 justify-center md:order-2 md:flex-1">
               <div
                 ref={stageRef}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
-                className="hero-stage-tilt relative w-full max-w-[300px] md:max-w-none"
+                className="hero-stage-tilt relative w-full min-w-0 max-w-[300px] md:max-w-none"
                 style={{
                   transform: `perspective(1200px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
                   transition: "transform 0.3s ease",
@@ -208,8 +208,8 @@ export function HomePage() {
                   priority
                   className="drop-shadow-[0_40px_60px_rgba(13,143,127,0.35)]"
                 />
-                {/* Floating badge */}
-                <div className="absolute bottom-4 right-4 z-10 animate-bounce rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-aqua-deep shadow-lg backdrop-blur-sm">
+                {/* Floating badge — inset so it cannot peek past viewport */}
+                <div className="absolute bottom-4 end-4 z-10 animate-bounce rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-aqua-deep shadow-lg backdrop-blur-sm">
                   ✦ COD • Free Shipping
                 </div>
               </div>

@@ -27,10 +27,10 @@ export function ProductStage({
   const mode = fit ?? (CUTOUT_HINT.test(src) ? "contain" : "cover");
 
   return (
-    <div className={`product-stage relative mx-auto w-full max-w-sm ${className}`}>
+    <div className={`product-stage relative mx-auto w-full min-w-0 max-w-sm ${className}`}>
       <div className="product-glow absolute inset-[6%] rounded-full opacity-95" />
       {/* Full width of parent — no asymmetric 92% inset that fights centering */}
-      <div className="pulse-ring relative mx-auto aspect-square w-full">
+      <div className="pulse-ring relative mx-auto aspect-square w-full min-w-0 overflow-hidden">
         <div
           className={`product-stage-card animate-float-3d relative h-full w-full overflow-hidden rounded-[1.75rem] ring-1 ring-white/80 ${
             mode === "contain"

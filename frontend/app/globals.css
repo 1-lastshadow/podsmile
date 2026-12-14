@@ -261,6 +261,7 @@ body {
 .pulse-ring {
   /* Clip expanding rings so they cannot push layout off-center */
   overflow: hidden;
+  max-width: 100%;
 }
 
 .pulse-ring::before {

@@ -189,16 +189,16 @@ export default function ProductPage() {
     <main className="min-h-[100svh] overflow-x-hidden pb-32 md:pb-16">
       <SiteHeader solid />
 
-      {/* BUY BOX */}
-      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-6 md:grid-cols-[1.2fr_1fr] md:gap-12 md:px-8 md:py-12">
-        <div className="relative mx-auto w-full max-w-lg self-start md:max-w-none md:sticky md:top-24">
+      {/* BUY BOX — min-w-0 so gallery thumbs cannot force page wider than viewport */}
+      <div className="mx-auto grid w-full max-w-7xl gap-8 overflow-x-hidden px-4 py-6 md:grid-cols-[1.2fr_1fr] md:gap-12 md:overflow-visible md:px-8 md:py-12">
+        <div className="relative mx-auto w-full min-w-0 max-w-lg self-start md:max-w-none md:sticky md:top-24">
           <ProductStage
             src={active === 0 ? mainImage : GALLERY[active]}
-            className="mx-auto w-full max-w-none"
+            className="mx-auto w-full min-w-0 max-w-none"
             sizes="(max-width: 768px) 100vw, 50vw"
             priority
           />
-          <div className="mt-4 flex w-full justify-center gap-2.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="mt-4 flex w-full min-w-0 justify-center gap-2.5 overflow-x-auto overscroll-x-contain pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {GALLERY.map((src, i) => {
               const isProduct = /pod-white|pod-blue|tablets|appliance/i.test(src);
               return (
@@ -206,7 +206,7 @@ export default function ProductPage() {
                   key={src}
                   type="button"
                   onClick={() => setActive(i)}
-                  className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl border-2 bg-gradient-to-b from-white to-[#e8f7f3] transition-all sm:h-20 sm:w-20 ${
+                  className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-gradient-to-b from-white to-[#e8f7f3] transition-all sm:h-20 sm:w-20 ${
                     active === i
                       ? "border-aqua shadow-soft ring-2 ring-aqua/25"
                       : "border-ink/8 opacity-80"
@@ -234,20 +234,20 @@ export default function ProductPage() {
           />
         </div>
 
-        <div className="flex flex-col">
-          <div className="mb-3 flex items-center gap-2 text-gold">
-            <div className="flex">
+        <div className="flex min-w-0 flex-col">
+          <div className="mb-3 flex min-w-0 flex-wrap items-center gap-2 text-gold">
+            <div className="flex shrink-0">
               {[...Array(5)].map((_, i) => (
                 <IconStar key={i} className="h-4 w-4" />
               ))}
             </div>
-            <span className="text-sm font-medium text-ink-soft">{t("reviewsCount")}</span>
+            <span className="min-w-0 text-sm font-medium text-ink-soft">{t("reviewsCount")}</span>
           </div>
 
-          <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl md:text-5xl">
+          <h1 className="break-words text-balance font-display text-2xl leading-tight text-ink sm:text-3xl md:text-4xl lg:text-5xl">
             {t("brand")}™ Ultrasonic Cleaner
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-ink-mute sm:mt-4 sm:text-lg">
+          <p className="mt-3 break-words text-base leading-relaxed text-ink-mute sm:mt-4 sm:text-lg">
             {t("heroTitle")}
           </p>
 
@@ -261,10 +261,10 @@ export default function ProductPage() {
             </span>
           </div>
 
-          <div className="mt-8">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-sm font-semibold text-ink">{t("colorsTitle")}</span>
-              <span className="text-sm text-ink-mute">{colorLabel}</span>
+          <div className="mt-8 min-w-0">
+            <div className="mb-3 flex min-w-0 items-center justify-between gap-3">
+              <span className="shrink-0 text-sm font-semibold text-ink">{t("colorsTitle")}</span>
+              <span className="min-w-0 truncate text-sm text-ink-mute">{colorLabel}</span>
             </div>
             <div className="flex gap-4">
               <button
