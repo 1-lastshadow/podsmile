@@ -140,19 +140,19 @@ export function HomePage() {
         {/* Mobile: flex column, fully centered. Desktop: 2-column grid */}
         <div className="relative mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col items-center justify-center px-4 pb-28 pt-20 text-center md:grid md:grid-cols-2 md:items-center md:justify-items-stretch md:gap-10 md:px-8 md:pb-24 md:pt-28 md:text-start">
           {/* Product stage — centered on mobile, right column on desktop */}
-          <div className="order-1 mx-auto w-full max-w-[280px] reveal reveal-delay-1 md:order-2 md:mx-0 md:max-w-md md:justify-self-end">
+          <div className="order-1 mx-auto w-full max-w-[260px] reveal reveal-delay-1 md:order-2 md:mx-0 md:max-w-md md:justify-self-end">
             <ProductStage src="/images/pod-white.webp" priority />
           </div>
 
           {/* Text content — centered on mobile, left column on desktop */}
-          <div className="order-2 mx-auto mt-4 flex w-full max-w-sm flex-col items-center reveal md:order-1 md:mx-0 md:mt-0 md:max-w-xl md:items-start md:justify-self-start">
+          <div className="order-2 mx-auto mt-4 flex w-full flex-col items-center text-center reveal md:order-1 md:mx-0 md:mt-0 md:max-w-xl md:items-start md:justify-self-start md:text-left">
             <div className="mb-3 flex w-full justify-center md:justify-start">
               <BrandLogo size="lg" href={undefined} />
             </div>
-            <h1 className="mt-2 text-base leading-snug text-ink-soft sm:text-xl reveal reveal-delay-1">
+            <h1 className="mt-2 w-full text-center text-base leading-snug text-ink-soft sm:text-xl reveal reveal-delay-1 md:text-left">
               {t("heroTitle")}
             </h1>
-            <p className="mt-2 text-sm text-ink-mute reveal reveal-delay-2">{t("heroSub")}</p>
+            <p className="mt-2 w-full text-center text-sm text-ink-mute reveal reveal-delay-2 md:text-left">{t("heroSub")}</p>
             <p className="mt-5 flex flex-wrap items-baseline justify-center gap-2.5 reveal reveal-delay-2 md:justify-start">
               <span className="text-3xl font-bold text-aqua-deep">{formatAed(PRICE)}</span>
               <span className="text-sm text-ink-mute line-through">{formatAed(COMPARE)}</span>
@@ -161,7 +161,7 @@ export function HomePage() {
               </span>
             </p>
             {/* CTA buttons: full-width stacked on mobile, row on sm+, left-aligned on md+ */}
-            <div className="mt-6 flex w-full flex-col items-stretch gap-2.5 reveal reveal-delay-3 sm:flex-row sm:items-center sm:justify-center md:justify-start">
+            <div className="mt-6 flex w-full flex-col items-center gap-3 reveal reveal-delay-3 sm:flex-row sm:justify-center md:justify-start">
               <button
                 type="button"
                 onClick={buyKitCod}
