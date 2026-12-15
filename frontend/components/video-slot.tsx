@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useI18n } from "@/lib/i18n";
 
 /** Central map — add `/videos/slot-N.mp4` when a file is uploaded for that slot */
@@ -19,13 +20,45 @@ type Props = {
   src?: string;
 };
 
+function prefersReducedMotion() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 /** Numbered video slot — plays file when mapped, otherwise shows placeholder */
 export function VideoSlot({ slot, label, className = "", src }: Props) {
   const { t } = useI18n();
   const videoSrc = src ?? VIDEO_SLOTS[slot];
+  const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const video = videoRef.current;
+    if (!container || !video || !videoSrc) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+          if (prefersReducedMotion()) return;
+          // Muted helps autoplay policies; controls still let user unmute.
+          video.muted = true;
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: [0, 0.4, 0.5, 1] },
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [videoSrc]);
 
   return (
     <div
+      ref={containerRef}
       id={`video-slot-${slot}`}
       data-video-slot={slot}
       className={`relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-[1.25rem] border border-dashed border-ink/20 bg-ink/[0.04] ${className}`}
@@ -37,11 +70,13 @@ export function VideoSlot({ slot, label, className = "", src }: Props) {
       </div>
       {videoSrc ? (
         <video
+          ref={videoRef}
           key={videoSrc}
           src={videoSrc}
           controls
           playsInline
-          preload="metadata"
+          muted
+          preload="none"
           className="h-full w-full object-cover"
         >
           <track kind="captions" />
