@@ -10,6 +10,7 @@ import {
   IconTruck,
   IconWave,
 } from "@/components/icons";
+import { KitTablets } from "@/components/kit-tablets";
 import { ProductStage } from "@/components/product-stage";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
@@ -416,9 +417,7 @@ export function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="relative mt-8 aspect-square max-w-xs overflow-hidden rounded-[1.4rem] shadow-soft">
-              <Image src="/images/tablets.webp" alt="" fill className="object-cover" sizes="320px" />
-            </div>
+            <KitTablets className="mt-8" />
           </Reveal>
           <Reveal delay={100}>
             <h2 className="font-display text-3xl text-ink md:text-4xl">{t("specsTitle")}</h2>

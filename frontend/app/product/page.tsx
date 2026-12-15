@@ -12,6 +12,7 @@ import {
   IconWave,
 } from "@/components/icons";
 import { CleansShowcase } from "@/components/cleans-showcase";
+import { KitTablets } from "@/components/kit-tablets";
 import { ProductStage } from "@/components/product-stage";
 import { SiteHeader } from "@/components/site-header";
 import { StickyCodBar } from "@/components/sticky-cod-bar";
@@ -542,9 +543,7 @@ export default function ProductPage() {
                 </li>
               ))}
             </ul>
-            <div className="relative mt-6 aspect-square max-w-xs overflow-hidden rounded-[1.25rem] shadow-soft sm:mt-8 sm:max-w-sm sm:rounded-[1.4rem]">
-              <Image src="/images/tablets.webp" alt="" fill className="object-cover" sizes="320px" />
-            </div>
+            <KitTablets className="mt-6 sm:mt-8" />
           </div>
           <div>
             <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("specsTitle")}</h2>
