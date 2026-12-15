@@ -231,11 +231,6 @@ export default function ProductPage() {
               );
             })}
           </div>
-          <VideoSlot
-            slot={4}
-            className="mt-5 w-full"
-            label={locale === "ar" ? "٤ · فيديو المنتج" : "4 · Product video"}
-          />
         </div>
 
         <div className="flex min-w-0 flex-col">
@@ -445,15 +440,11 @@ export default function ProductPage() {
       {/* What it cleans */}
       <section className="overflow-hidden px-4 py-10 md:px-8 md:py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-2 md:gap-10">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.25rem] shadow-lift sm:rounded-[1.6rem]">
-            <Image
-              src="/images/lifestyle.webp"
-              alt=""
-              fill
-              className="object-cover"
-              sizes="(max-width:768px) 100vw, 50vw"
-            />
-          </div>
+          <VideoSlot
+            slot={4}
+            className="w-full shadow-lift sm:rounded-[1.6rem]"
+            label={locale === "ar" ? "٤ · فيديو المنتج" : "4 · Product video"}
+          />
           <div>
             <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("cleansTitle")}</h2>
             <p className="mt-3 text-sm text-ink-mute sm:text-base">{t("cleansBody")}</p>
