@@ -5,6 +5,9 @@ import { useI18n } from "@/lib/i18n";
 /** Central map — add `/videos/slot-N.mp4` when a file is uploaded for that slot */
 const VIDEO_SLOTS: Record<number, string> = {
   4: "/videos/slot-4.mp4",
+  5: "/videos/slot-5.mp4",
+  6: "/videos/slot-6.mp4",
+  7: "/videos/slot-7.mp4",
 };
 
 type Props = {
