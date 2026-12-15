@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { SonicWaves } from "@/components/sonic-waves";
+import { cn } from "@/lib/utils";
 
 type Props = {
   src: string;
@@ -11,6 +12,8 @@ type Props = {
   priority?: boolean;
   /** Cutout / product shots sit on sonic stage; lifestyle keeps cover crop */
   fit?: "contain" | "cover";
+  /** Larger hero/gallery frame — full parent width, taller mobile aspect */
+  large?: boolean;
 };
 
 const CUTOUT_HINT = /pod-white|pod-blue|tablets|appliance/i;
@@ -23,22 +26,41 @@ export function ProductStage({
   sizes = "(max-width: 768px) 92vw, 420px",
   priority,
   fit,
+  large = false,
 }: Props) {
   const mode = fit ?? (CUTOUT_HINT.test(src) ? "contain" : "cover");
 
   return (
-    <div className={`product-stage relative mx-auto w-full min-w-0 max-w-sm ${className}`}>
-      <div className="product-glow absolute inset-[6%] rounded-full opacity-95" />
-      {/* Full width of parent — no asymmetric 92% inset that fights centering */}
-      <div className="pulse-ring relative mx-auto aspect-square w-full min-w-0 overflow-hidden">
+    <div
+      className={cn(
+        "product-stage relative mx-auto w-full min-w-0",
+        large ? "max-w-none" : "max-w-sm",
+        className
+      )}
+    >
+      <div
+        className={cn(
+          "product-glow absolute rounded-full opacity-95",
+          large ? "inset-[2%] md:inset-[4%]" : "inset-[6%]"
+        )}
+      />
+      <div
+        className={cn(
+          "pulse-ring relative mx-auto w-full min-w-0 overflow-hidden",
+          large ? "aspect-[4/5] sm:aspect-[5/6] md:aspect-[6/7] lg:aspect-square" : "aspect-square"
+        )}
+      >
         <div
-          className={`product-stage-card animate-float-3d relative h-full w-full overflow-hidden rounded-[1.75rem] ring-1 ring-white/80 ${
+          className={cn(
+            "product-stage-card relative h-full w-full overflow-hidden ring-1 ring-white/80",
+            large ? "rounded-2xl md:rounded-[1.5rem]" : "rounded-[1.75rem]",
+            mode === "contain" && "animate-float-3d",
             mode === "contain"
               ? "bg-gradient-to-b from-white via-[#f3fffc] to-[#dff7f1]"
-              : "bg-white/60"
-          }`}
+              : "bg-gradient-to-b from-[#f7fffc] via-[#eefaf7] to-[#dff5ef]"
+          )}
         >
-          <SonicWaves />
+          {mode === "contain" ? <SonicWaves /> : null}
           <Image
             src={src}
             alt={alt}

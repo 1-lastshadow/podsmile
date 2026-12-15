@@ -22,17 +22,12 @@ import { DOCTORS } from "@/lib/doctors";
 import { useI18n } from "@/lib/i18n";
 import { formatAed } from "@/lib/utils";
 
+/** Main product gallery — only the lifestyle / problem-solution photos */
 const GALLERY = [
-  "/images/pod-white.webp",
-  "/images/pod-blue.webp",
-  "/images/pod-tank.webp",
   "/images/gallery-lifestyle-open.jpg",
   "/images/gallery-lifestyle-duo.jpg",
   "/images/gallery-problem-solution-1.jpg",
   "/images/gallery-problem-solution-2.jpg",
-  "/images/step-drop.webp",
-  "/images/lifestyle.webp",
-  "/images/tablets.webp",
 ];
 
 const PRICE = 249;
@@ -196,48 +191,59 @@ export default function ProductPage() {
     <main className="min-h-[100svh] overflow-x-hidden pb-32 md:pb-16">
       <SiteHeader solid />
 
-      {/* BUY BOX — min-w-0 so gallery thumbs cannot force page wider than viewport */}
-      <div className="mx-auto grid w-full max-w-7xl gap-8 overflow-x-hidden px-4 py-6 md:grid-cols-[1.2fr_1fr] md:gap-12 md:overflow-visible md:px-8 md:py-12">
-        <div className="relative mx-auto w-full min-w-0 max-w-lg self-start md:max-w-none md:sticky md:top-24">
-          <ProductStage
-            src={active === 0 ? mainImage : GALLERY[active]}
-            className="mx-auto w-full min-w-0 max-w-none"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            priority
-          />
-          <div className="mt-4 flex w-full min-w-0 justify-center gap-2.5 overflow-x-auto overscroll-x-contain pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {GALLERY.map((src, i) => {
-              const isProduct = /pod-white|pod-blue|tablets|appliance/i.test(src);
-              return (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-gradient-to-b from-white to-[#e8f7f3] transition-all sm:h-20 sm:w-20 ${
-                    active === i
-                      ? "border-aqua shadow-soft ring-2 ring-aqua/25"
-                      : "border-ink/8 opacity-80"
-                  }`}
-                >
+      {/* BUY BOX — large gallery + refined finish selector (cutouts stay for cart, not gallery) */}
+      <div className="mx-auto grid w-full max-w-7xl gap-7 overflow-x-hidden px-4 py-5 md:grid-cols-[1.35fr_1fr] md:gap-10 md:overflow-visible md:px-8 md:py-10 lg:gap-14">
+        <div className="relative w-full min-w-0 self-start md:sticky md:top-24">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#f4fffb] via-[#eaf8f4] to-[#d9f2eb]/ring-1 ring-aqua/10 md:rounded-[1.35rem]">
+            <div
+              className="pointer-events-none absolute inset-0 opacity-70"
+              style={{
+                background:
+                  "radial-gradient(ellipse 70% 55% at 50% 42%, rgba(45,212,191,0.28) 0%, rgba(45,212,191,0.08) 45%, transparent 72%)",
+              }}
+              aria-hidden
+            />
+            <ProductStage
+              src={GALLERY[active]}
+              fit="cover"
+              large
+              className="relative z-[1] w-full max-w-none p-1.5 sm:p-2 md:p-2.5"
+              sizes="(max-width: 768px) 100vw, 58vw"
+              priority
+              alt={`${t("brand")} ultrasonic cleaner gallery`}
+            />
+          </div>
+
+          <div className="mt-3 grid w-full min-w-0 grid-cols-4 gap-2 sm:mt-3.5 sm:gap-2.5">
+            {GALLERY.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setActive(i)}
+                aria-label={`Gallery image ${i + 1}`}
+                aria-pressed={active === i}
+                className={`relative aspect-square w-full min-w-0 overflow-hidden rounded-xl border-2 bg-gradient-to-b from-white to-[#e8f7f3] p-0.5 transition-all ${
+                  active === i
+                    ? "border-aqua shadow-soft ring-2 ring-aqua/30"
+                    : "border-ink/8 opacity-85 hover:opacity-100"
+                }`}
+              >
+                <span className="relative block h-full w-full overflow-hidden rounded-[0.65rem]">
                   <Image
                     src={src}
                     alt=""
                     fill
-                    className={
-                      isProduct
-                        ? "object-contain object-center p-1.5"
-                        : "object-cover object-center"
-                    }
-                    sizes="80px"
+                    className="object-cover object-center"
+                    sizes="(max-width: 768px) 22vw, 120px"
                   />
-                </button>
-              );
-            })}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
         <div className="flex min-w-0 flex-col">
-          <div className="mb-3 flex min-w-0 flex-wrap items-center gap-2 text-gold">
+          <div className="mb-2.5 flex min-w-0 flex-wrap items-center gap-2 text-gold sm:mb-3">
             <div className="flex shrink-0">
               {[...Array(5)].map((_, i) => (
                 <IconStar key={i} className="h-4 w-4" />
@@ -246,59 +252,66 @@ export default function ProductPage() {
             <span className="min-w-0 text-sm font-medium text-ink-soft">{t("reviewsCount")}</span>
           </div>
 
-          <h1 className="break-words text-balance font-display text-2xl leading-tight text-ink sm:text-3xl md:text-4xl lg:text-5xl">
+          <h1 className="break-words text-balance font-display text-[1.65rem] leading-[1.15] tracking-tight text-ink sm:text-3xl md:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
             {t("brand")}™ Ultrasonic Cleaner
           </h1>
-          <p className="mt-3 break-words text-base leading-relaxed text-ink-mute sm:mt-4 sm:text-lg">
+          <p className="mt-2.5 break-words text-[0.95rem] leading-relaxed text-ink-mute sm:mt-3 sm:text-base md:text-lg">
             {t("heroTitle")}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-end gap-2 sm:mt-6 sm:gap-3">
-            <span className="text-3xl font-bold text-ink sm:text-4xl">{formatAed(PRICE)}</span>
+          <div className="mt-4 flex flex-wrap items-end gap-2 sm:mt-5 sm:gap-3">
+            <span className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">{formatAed(PRICE)}</span>
             <span className="mb-1 text-lg text-ink-mute line-through sm:text-xl">
               {formatAed(COMPARE)}
             </span>
-            <span className="mb-1.5 rounded-md bg-aqua/10 px-2 py-1 text-xs font-bold uppercase tracking-wider text-aqua">
+            <span className="mb-1.5 rounded-md bg-aqua/10 px-2 py-1 text-[0.65rem] font-bold uppercase tracking-[0.08em] text-aqua">
               Sale
             </span>
           </div>
 
-          <div className="mt-8 min-w-0">
+          <div className="mt-6 min-w-0 border-t border-ink/8 pt-6 sm:mt-7 sm:pt-7">
             <div className="mb-3 flex min-w-0 items-center justify-between gap-3">
-              <span className="shrink-0 text-sm font-semibold text-ink">{t("colorsTitle")}</span>
+              <span className="shrink-0 text-sm font-semibold tracking-wide text-ink">{t("colorsTitle")}</span>
               <span className="min-w-0 truncate text-sm text-ink-mute">{colorLabel}</span>
             </div>
-            <div className="flex gap-4">
+            <div className="flex items-center gap-3.5">
               <button
                 type="button"
-                onClick={() => {
-                  setColor("white");
-                  setActive(0);
-                }}
-                className={`h-14 w-14 rounded-full border-2 p-1 transition-all ${
-                  color === "white" ? "border-aqua" : "border-transparent"
+                onClick={() => setColor("white")}
+                aria-label={t("colorWhite")}
+                aria-pressed={color === "white"}
+                className={`relative h-12 w-12 rounded-full border-2 p-1 transition-all sm:h-14 sm:w-14 ${
+                  color === "white" ? "border-aqua ring-2 ring-aqua/25" : "border-ink/10 hover:border-ink/25"
                 }`}
               >
                 <div className="h-full w-full rounded-full border border-black/5 bg-[#f4f4f4] shadow-inner" />
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setColor("blue");
-                  setActive(0);
-                }}
-                className={`h-14 w-14 rounded-full border-2 p-1 transition-all ${
-                  color === "blue" ? "border-aqua" : "border-transparent"
+                onClick={() => setColor("blue")}
+                aria-label={t("colorBlue")}
+                aria-pressed={color === "blue"}
+                className={`relative h-12 w-12 rounded-full border-2 p-1 transition-all sm:h-14 sm:w-14 ${
+                  color === "blue" ? "border-aqua ring-2 ring-aqua/25" : "border-ink/10 hover:border-ink/25"
                 }`}
               >
                 <div className="h-full w-full rounded-full border border-black/5 bg-[#d0e3eb] shadow-inner" />
               </button>
+              <div className="relative ms-1 hidden h-14 w-14 overflow-hidden rounded-xl bg-gradient-to-b from-white to-[#e8f7f3] ring-1 ring-ink/8 sm:block">
+                <Image
+                  src={mainImage}
+                  alt=""
+                  fill
+                  className="object-contain object-center p-1.5"
+                  sizes="56px"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="mt-8">
-            <span className="mb-3 block text-sm font-semibold text-ink">{t("qty")}</span>
-            <div className="flex h-12 w-32 items-center rounded-full border border-ink/20">
+          <div className="mt-6 sm:mt-7">
+            <span className="mb-2.5 block text-sm font-semibold tracking-wide text-ink">{t("qty")}</span>
+            <div className="flex h-11 w-32 items-center rounded-full border border-ink/15 bg-white shadow-soft sm:h-12">
               <button
                 type="button"
                 onClick={() => setQty(Math.max(1, qty - 1))}
@@ -306,7 +319,7 @@ export default function ProductPage() {
               >
                 -
               </button>
-              <span className="w-10 text-center font-semibold">{qty}</span>
+              <span className="w-10 text-center font-semibold tabular-nums">{qty}</span>
               <button
                 type="button"
                 onClick={() => setQty(Math.min(10, qty + 1))}
@@ -318,8 +331,8 @@ export default function ProductPage() {
           </div>
 
           <div
-            className={`mt-6 rounded-2xl border-2 p-3.5 transition-all sm:mt-8 sm:p-4 ${
-              upsellAdded ? "border-aqua bg-aqua/5" : "border-ink/10 bg-white"
+            className={`mt-5 rounded-2xl border p-3.5 transition-all sm:mt-6 sm:p-4 ${
+              upsellAdded ? "border-aqua bg-aqua/5 shadow-soft" : "border-ink/10 bg-white/90"
             }`}
           >
             <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-4">
