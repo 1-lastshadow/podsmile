@@ -2,16 +2,25 @@
 
 import { useI18n } from "@/lib/i18n";
 
+/** Central map — add `/videos/slot-N.mp4` when a file is uploaded for that slot */
+const VIDEO_SLOTS: Record<number, string> = {
+  4: "/videos/slot-4.mp4",
+};
+
 type Props = {
   /** Global slot number — tell me “video in slot N” */
   slot: number;
   label?: string;
   className?: string;
+  /** Optional override; defaults to VIDEO_SLOTS[slot] when set */
+  src?: string;
 };
 
-/** Empty numbered video placeholder — upload later by slot # */
-export function VideoSlot({ slot, label, className = "" }: Props) {
+/** Numbered video slot — plays file when mapped, otherwise shows placeholder */
+export function VideoSlot({ slot, label, className = "", src }: Props) {
   const { t } = useI18n();
+  const videoSrc = src ?? VIDEO_SLOTS[slot];
+
   return (
     <div
       id={`video-slot-${slot}`}
@@ -23,17 +32,30 @@ export function VideoSlot({ slot, label, className = "" }: Props) {
           SLOT {slot}
         </span>
       </div>
-      <div className="flex flex-col items-center gap-2.5 px-4 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/15 bg-white/85 text-ink shadow-soft sm:h-14 sm:w-14">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-            <path d="M8 5v14l11-7L8 5z" />
-          </svg>
-        </span>
-        <p className="text-lg font-bold text-aqua sm:text-xl">#{slot}</p>
-        <p className="max-w-[16rem] text-[11px] font-medium uppercase tracking-[0.14em] text-ink-mute sm:text-xs">
-          {label || t("videoPlaceholder")}
-        </p>
-      </div>
+      {videoSrc ? (
+        <video
+          key={videoSrc}
+          src={videoSrc}
+          controls
+          playsInline
+          preload="metadata"
+          className="h-full w-full object-cover"
+        >
+          <track kind="captions" />
+        </video>
+      ) : (
+        <div className="flex flex-col items-center gap-2.5 px-4 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/15 bg-white/85 text-ink shadow-soft sm:h-14 sm:w-14">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+              <path d="M8 5v14l11-7L8 5z" />
+            </svg>
+          </span>
+          <p className="text-lg font-bold text-aqua sm:text-xl">#{slot}</p>
+          <p className="max-w-[16rem] text-[11px] font-medium uppercase tracking-[0.14em] text-ink-mute sm:text-xs">
+            {label || t("videoPlaceholder")}
+          </p>
+        </div>
+      )}
     </div>
   );
 }
