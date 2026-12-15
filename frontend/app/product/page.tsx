@@ -516,48 +516,6 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* Colors */}
-      <section className="section-pad">
-        <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("colorsTitle")}</h2>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 md:mt-10 md:gap-6">
-          {[
-            { name: t("colorWhite"), img: "/images/pod-white.webp", sku: "ULTRA-POD-KIT-WHITE" },
-            { name: t("colorBlue"), img: "/images/pod-blue.webp", sku: "ULTRA-POD-KIT-BLUE" },
-          ].map((c) => (
-            <button
-              key={c.sku}
-              type="button"
-              onClick={() =>
-                addItem({
-                  sku: c.sku,
-                  name: `Podsmile Pod · ${c.name}`,
-                  price: PRICE,
-                  image: c.img,
-                  color: c.name,
-                })
-              }
-              className="group overflow-hidden rounded-[1.25rem] bg-gradient-to-b from-white to-[#eef9f5] text-start shadow-soft sm:rounded-[1.6rem]"
-            >
-              <div className="relative aspect-square">
-                <Image
-                  src={c.img}
-                  alt={c.name}
-                  fill
-                  className="object-contain object-center p-4 transition group-hover:scale-[1.03]"
-                  sizes="(max-width:640px) 100vw, 50vw"
-                />
-              </div>
-              <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4">
-                <span className="font-medium text-ink">{c.name}</span>
-                <span className="rounded-full bg-aqua/10 px-3 py-1 text-xs font-semibold text-aqua-deep sm:text-sm">
-                  {t("addToCart")}
-                </span>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
-
       {/* Kit + specs */}
       <section id="details" className="border-y border-ink/8 bg-white/40">
         <div className="section-pad grid gap-10 md:grid-cols-2 md:gap-14">

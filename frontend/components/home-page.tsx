@@ -390,54 +390,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Colors */}
-      <section className="section-pad">
-        <Reveal>
-          <h2 className="font-display text-3xl text-ink md:text-4xl">{t("colorsTitle")}</h2>
-        </Reveal>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 md:mt-10 md:gap-8">
-          {[
-            { name: t("colorWhite"), img: "/images/pod-white.webp", sku: "ULTRA-POD-KIT-WHITE" },
-            { name: t("colorBlue"), img: "/images/pod-blue.webp", sku: "ULTRA-POD-KIT-BLUE" },
-          ].map((c, i) => (
-            <Reveal key={c.sku} delay={i * 100}>
-              <button
-                type="button"
-                onClick={() =>
-                  addItem({
-                    sku: c.sku,
-                    name: `Podsmile Pod · ${c.name}`,
-                    price: PRICE,
-                    image: c.img,
-                    color: c.name,
-                  })
-                }
-                className="group relative w-full text-start"
-              >
-                <div className="product-glow absolute inset-3 rounded-full opacity-70" />
-                <div className="relative overflow-hidden rounded-[1.4rem] bg-white/85 shadow-soft">
-                  <div className="relative aspect-square">
-                    <Image
-                      src={c.img}
-                      alt={c.name}
-                      fill
-                      className="object-cover transition duration-500 group-hover:scale-[1.04]"
-                      sizes="(max-width:640px) 100vw, 50vw"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4">
-                    <span className="font-medium text-ink">{c.name}</span>
-                    <span className="rounded-full bg-aqua/10 px-3 py-1 text-xs font-semibold text-aqua-deep sm:text-sm">
-                      {t("addToCart")}
-                    </span>
-                  </div>
-                </div>
-              </button>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* Kit + specs */}
       <section id="details" className="border-y border-ink/8 bg-white/40">
         <div className="section-pad grid gap-10 md:grid-cols-2 md:gap-14">
