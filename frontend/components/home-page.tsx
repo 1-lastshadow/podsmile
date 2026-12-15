@@ -17,6 +17,7 @@ import { SiteHeader } from "@/components/site-header";
 import { StickyCodBar } from "@/components/sticky-cod-bar";
 import { VideoSlot } from "@/components/video-slot";
 import { useCart } from "@/lib/cart";
+import { DOCTORS } from "@/lib/doctors";
 import { useI18n } from "@/lib/i18n";
 import { formatAed } from "@/lib/utils";
 
@@ -446,15 +447,28 @@ export function HomePage() {
           <h2 className="font-display text-3xl text-ink md:text-4xl">{t("dentistsTitle")}</h2>
           <p className="mt-3 text-ink-mute">{t("dentistsSub")}</p>
         </Reveal>
-        <div className="mt-8 flex flex-wrap justify-center gap-4 md:mt-10 md:gap-6">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div
-              key={i}
-              className="flex h-24 w-24 flex-col items-center justify-center rounded-full border border-dashed border-ink/20 bg-white/50 text-center text-[10px] uppercase tracking-wider text-ink-mute md:h-28 md:w-28"
-            >
-              {locale === "ar" ? "صورة طبيب" : "Clinician photo"}
-            </div>
-          ))}
+        <div className="mt-8 flex flex-wrap justify-center gap-6 md:mt-10 md:gap-8">
+          {DOCTORS.map((doc) => {
+            const name = locale === "ar" ? doc.nameAr : doc.nameEn;
+            const title = locale === "ar" ? doc.titleAr : doc.titleEn;
+            return (
+              <div key={doc.src} className="flex w-28 flex-col items-center gap-2.5 md:w-32">
+                <div className="relative h-24 w-24 overflow-hidden rounded-full border border-ink/10 bg-[#F2FBF8] shadow-soft md:h-28 md:w-28">
+                  <Image
+                    src={doc.src}
+                    alt={name}
+                    fill
+                    className="object-cover"
+                    sizes="112px"
+                  />
+                </div>
+                <div className="text-center">
+                  <p className="text-sm font-medium leading-snug text-ink">{name}</p>
+                  <p className="mt-0.5 text-xs text-ink-mute">{title}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 

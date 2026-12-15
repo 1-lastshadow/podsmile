@@ -18,6 +18,7 @@ import { SiteHeader } from "@/components/site-header";
 import { StickyCodBar } from "@/components/sticky-cod-bar";
 import { VideoSlot } from "@/components/video-slot";
 import { useCart } from "@/lib/cart";
+import { DOCTORS } from "@/lib/doctors";
 import { useI18n } from "@/lib/i18n";
 import { formatAed } from "@/lib/utils";
 
@@ -570,15 +571,28 @@ export default function ProductPage() {
       <section className="section-pad">
         <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("dentistsTitle")}</h2>
         <p className="mt-3 text-sm text-ink-mute sm:text-base">{t("dentistsSub")}</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-6">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div
-              key={i}
-              className="flex h-20 w-20 flex-col items-center justify-center rounded-full border border-dashed border-ink/20 bg-white/50 text-center text-[9px] uppercase tracking-wider text-ink-mute sm:h-28 sm:w-28 sm:text-[10px]"
-            >
-              {locale === "ar" ? "صورة طبيب" : "Clinician photo"}
-            </div>
-          ))}
+        <div className="mt-8 flex flex-wrap justify-center gap-5 sm:mt-10 sm:gap-8">
+          {DOCTORS.map((doc) => {
+            const name = locale === "ar" ? doc.nameAr : doc.nameEn;
+            const title = locale === "ar" ? doc.titleAr : doc.titleEn;
+            return (
+              <div key={doc.src} className="flex w-24 flex-col items-center gap-2 sm:w-32">
+                <div className="relative h-20 w-20 overflow-hidden rounded-full border border-ink/10 bg-[#F2FBF8] shadow-soft sm:h-28 sm:w-28">
+                  <Image
+                    src={doc.src}
+                    alt={name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width:640px) 80px, 112px"
+                  />
+                </div>
+                <div className="text-center">
+                  <p className="text-xs font-medium leading-snug text-ink sm:text-sm">{name}</p>
+                  <p className="mt-0.5 text-[10px] text-ink-mute sm:text-xs">{title}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
