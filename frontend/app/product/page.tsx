@@ -448,7 +448,7 @@ export default function ProductPage() {
             <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("techTitle")}</h2>
             <p className="mt-3 text-sm text-ink-mute sm:mt-4 sm:text-base">{t("techBody")}</p>
             <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-[1.25rem] shadow-soft sm:mt-8 sm:rounded-[1.4rem]">
-              <Image src="/images/pod-tank.webp" alt="" fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" />
+              <Image src="/images/ultrasonic-tech.webp" alt="" fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" />
             </div>
           </div>
           <div>
