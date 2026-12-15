@@ -12,3 +12,5 @@
 .DS_Store
 frontend/tsconfig.tsbuildinfo
 backend/.mypy_cache/
+frontend/public/videos/backup-original/
+.tools/

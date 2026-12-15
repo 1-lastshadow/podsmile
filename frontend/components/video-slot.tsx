@@ -42,9 +42,11 @@ export function VideoSlot({ slot, label, className = "", src }: Props) {
         if (!entry) return;
         if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
           if (prefersReducedMotion()) return;
-          // Muted helps autoplay policies; controls still let user unmute.
-          video.muted = true;
-          void video.play().catch(() => {});
+          // Start muted for autoplay policy; do not remute if user unmuted via controls.
+          void video.play().catch(() => {
+            video.muted = true;
+            void video.play().catch(() => {});
+          });
         } else {
           video.pause();
         }
