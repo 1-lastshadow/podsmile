@@ -11,6 +11,7 @@ import {
   IconTruck,
   IconWave,
 } from "@/components/icons";
+import { CleansShowcase } from "@/components/cleans-showcase";
 import { ProductStage } from "@/components/product-stage";
 import { SiteHeader } from "@/components/site-header";
 import { StickyCodBar } from "@/components/sticky-cod-bar";
@@ -437,33 +438,8 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* What it cleans */}
-      <section className="overflow-hidden px-4 py-10 md:px-8 md:py-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-2 md:gap-10">
-          <VideoSlot
-            slot={4}
-            className="w-full shadow-lift sm:rounded-[1.6rem]"
-            label={locale === "ar" ? "٤ · فيديو المنتج" : "4 · Product video"}
-          />
-          <div>
-            <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("cleansTitle")}</h2>
-            <p className="mt-3 text-sm text-ink-mute sm:text-base">{t("cleansBody")}</p>
-            <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:mt-8 sm:grid-cols-2 sm:gap-3">
-              {cleans.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-xl border-s-2 border-gold bg-white/70 px-4 py-3 text-sm text-ink-soft shadow-soft"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="relative mt-6 h-32 w-32 overflow-hidden rounded-2xl shadow-soft sm:mt-8 sm:h-40 sm:w-40">
-              <Image src="/images/appliance.webp" alt="" fill className="object-cover" sizes="160px" />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* What it cleans — premium motion showcase */}
+      <CleansShowcase items={cleans} productSrc={mainImage} />
 
       {/* Tech + why no UV */}
       <section className="border-y border-ink/8 bg-white/40">
