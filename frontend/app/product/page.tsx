@@ -392,28 +392,7 @@ export default function ProductPage() {
             </button>
           </div>
 
-          <div className="mt-8 grid grid-cols-3 gap-2 border-y border-ink/10 py-6">
-            <div className="flex flex-col items-center gap-2 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-aqua/10 text-aqua">
-                <IconTruck className="h-6 w-6" />
-              </div>
-              <span className="text-xs font-semibold text-ink-soft">{t("freeShipping")}</span>
-            </div>
-            <div className="flex flex-col items-center gap-2 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-aqua/10 text-aqua">
-                <IconShield className="h-6 w-6" />
-              </div>
-              <span className="text-xs font-semibold text-ink-soft">{t("warranty")}</span>
-            </div>
-            <div className="flex flex-col items-center gap-2 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-aqua/10 text-aqua">
-                <IconWave className="h-6 w-6" />
-              </div>
-              <span className="text-xs font-semibold text-ink-soft">{t("guarantee")}</span>
-            </div>
-          </div>
-
-          <div className="mt-4">
+          <div className="mt-6">
             <Accordion title={t("accDetails")} defaultOpen>
               {t("accDetailsBody")}
             </Accordion>
