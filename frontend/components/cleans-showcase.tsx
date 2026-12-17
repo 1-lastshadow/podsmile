@@ -152,7 +152,7 @@ export function CleansShowcase({ items, productSrc = "/images/pod-white.webp" }:
           <VideoSlot
             slot={4}
             className="mt-8 w-full shadow-lift sm:mt-10 sm:rounded-[1.6rem]"
-            label={locale === "ar" ? "٤ · فيديو المنتج" : "4 · Product video"}
+            label={locale === "ar" ? "فيديو المنتج" : "Product video"}
           />
         </Reveal>
       </div>

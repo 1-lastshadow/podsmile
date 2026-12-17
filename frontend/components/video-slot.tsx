@@ -25,7 +25,7 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Numbered video slot — plays file when mapped, otherwise shows placeholder */
+/** Video slot — plays file when mapped, otherwise shows placeholder */
 export function VideoSlot({ slot, label, className = "", src }: Props) {
   const { t } = useI18n();
   const videoSrc = src ?? VIDEO_SLOTS[slot];
@@ -65,11 +65,6 @@ export function VideoSlot({ slot, label, className = "", src }: Props) {
       data-video-slot={slot}
       className={`relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-[1.25rem] border border-dashed border-ink/20 bg-ink/[0.04] ${className}`}
     >
-      <div className="absolute start-3 top-3 z-10 flex items-center gap-2">
-        <span className="rounded-full bg-aqua px-3 py-1 text-xs font-bold tracking-wide text-white shadow-md shadow-aqua/30">
-          SLOT {slot}
-        </span>
-      </div>
       {videoSrc ? (
         <video
           ref={videoRef}
@@ -90,7 +85,6 @@ export function VideoSlot({ slot, label, className = "", src }: Props) {
               <path d="M8 5v14l11-7L8 5z" />
             </svg>
           </span>
-          <p className="text-lg font-bold text-aqua sm:text-xl">#{slot}</p>
           <p className="max-w-[16rem] text-[11px] font-medium uppercase tracking-[0.14em] text-ink-mute sm:text-xs">
             {label || t("videoPlaceholder")}
           </p>

@@ -475,7 +475,7 @@ export default function ProductPage() {
             <VideoSlot
               slot={5}
               className="mt-6 sm:mt-8"
-              label={locale === "ar" ? "٥ · فيديو التقنية" : "5 · Technology video"}
+              label={locale === "ar" ? "فيديو التقنية" : "Technology video"}
             />
           </div>
         </div>
@@ -488,7 +488,7 @@ export default function ProductPage() {
         <VideoSlot
           slot={6}
           className="mt-6 sm:mt-8"
-          label={locale === "ar" ? "٦ · فيديو الشرح الكامل" : "6 · Full explain video"}
+          label={locale === "ar" ? "فيديو الشرح الكامل" : "Full explain video"}
         />
         <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-6">
           {[
@@ -529,7 +529,7 @@ export default function ProductPage() {
           <VideoSlot
             slot={7}
             className="mt-10 border-pearl/20 bg-white/5 md:mt-12"
-            label={locale === "ar" ? "٧ · فيديو الخطوات" : "7 · Steps video"}
+            label={locale === "ar" ? "فيديو الخطوات" : "Steps video"}
           />
         </div>
       </section>

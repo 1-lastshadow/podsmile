@@ -323,7 +323,7 @@ export function HomePage() {
             <VideoSlot
               slot={1}
               className="mt-8"
-              label={locale === "ar" ? "١ · فيديو التقنية" : "1 · Technology video"}
+              label={locale === "ar" ? "فيديو التقنية" : "Technology video"}
             />
           </Reveal>
         </div>
@@ -339,7 +339,7 @@ export function HomePage() {
           <VideoSlot
             slot={2}
             className="mt-8"
-            label={locale === "ar" ? "٢ · فيديو الشرح الكامل" : "2 · Full explain video"}
+            label={locale === "ar" ? "فيديو الشرح الكامل" : "Full explain video"}
           />
         </Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
@@ -386,7 +386,7 @@ export function HomePage() {
             <VideoSlot
               slot={3}
               className="mt-10 border-pearl/20 bg-white/5 md:mt-12"
-              label={locale === "ar" ? "٣ · فيديو الخطوات" : "3 · Steps video"}
+              label={locale === "ar" ? "فيديو الخطوات" : "Steps video"}
             />
           </Reveal>
         </div>
