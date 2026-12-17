@@ -23,13 +23,19 @@ import { DOCTORS } from "@/lib/doctors";
 import { useI18n } from "@/lib/i18n";
 import { formatAed } from "@/lib/utils";
 
-/** Main product gallery — only the lifestyle / problem-solution photos */
+/** Main product gallery — problem/solution first, then lifestyle color photos */
 const GALLERY = [
-  "/images/gallery-lifestyle-open.jpg",
-  "/images/gallery-lifestyle-duo.jpg",
   "/images/gallery-problem-solution-1.jpg",
   "/images/gallery-problem-solution-2.jpg",
+  "/images/gallery-lifestyle-open.jpg", // white product
+  "/images/gallery-lifestyle-duo.jpg", // sky blue (foreground) + white
 ];
+
+/** Gallery indices linked to finish swatches (among the 4 lifestyle/PS photos) */
+const GALLERY_BY_COLOR = {
+  white: 2, // gallery-lifestyle-open — all-white pod
+  blue: 3, // gallery-lifestyle-duo — sky blue pod in foreground
+} as const;
 
 const PRICE = 249;
 const COMPARE = 349;
@@ -278,7 +284,10 @@ export default function ProductPage() {
             <div className="flex items-center gap-3.5">
               <button
                 type="button"
-                onClick={() => setColor("white")}
+                onClick={() => {
+                  setColor("white");
+                  setActive(GALLERY_BY_COLOR.white);
+                }}
                 aria-label={t("colorWhite")}
                 aria-pressed={color === "white"}
                 className={`relative h-12 w-12 rounded-full border-2 p-1 transition-all sm:h-14 sm:w-14 ${
@@ -289,7 +298,10 @@ export default function ProductPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setColor("blue")}
+                onClick={() => {
+                  setColor("blue");
+                  setActive(GALLERY_BY_COLOR.blue);
+                }}
                 aria-label={t("colorBlue")}
                 aria-pressed={color === "blue"}
                 className={`relative h-12 w-12 rounded-full border-2 p-1 transition-all sm:h-14 sm:w-14 ${
