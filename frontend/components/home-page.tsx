@@ -367,8 +367,8 @@ export function HomePage() {
           </Reveal>
           <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-8">
             {[
-              [t("step1"), t("step1Body"), "/images/pod-tank.webp"],
-              [t("step2"), t("step2Body"), "/images/step-drop.webp"],
+              [t("step1"), t("step1Body"), "/images/step-01-fill.webp"],
+              [t("step2"), t("step2Body"), "/images/step-02-place.webp"],
               [t("step3"), t("step3Body"), "/images/pod-white.webp"],
               [t("step4"), t("step4Body"), "/images/appliance.webp"],
             ].map(([title, body, img], i) => (
