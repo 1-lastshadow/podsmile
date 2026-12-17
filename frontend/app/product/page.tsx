@@ -423,6 +423,15 @@ export default function ProductPage() {
         </div>
       </div>
 
+      {/* Product video — high on page (slot 4) */}
+      <section className="section-pad pt-2 sm:pt-4">
+        <VideoSlot
+          slot={4}
+          className="w-full shadow-lift sm:rounded-[1.6rem]"
+          label={locale === "ar" ? "فيديو المنتج" : "Product video"}
+        />
+      </section>
+
       {/* Trust strip */}
       <section className="border-y border-ink/8 bg-white/70">
         <div className="mx-auto flex max-w-6xl gap-3 overflow-x-auto px-4 py-5 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-8 md:py-8">
@@ -476,7 +485,7 @@ export default function ProductPage() {
             <h2 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">{t("techTitle")}</h2>
             <p className="mt-3 text-sm text-ink-mute sm:mt-4 sm:text-base">{t("techBody")}</p>
             <LoopVideo
-              src="/videos/gifpod.mp4"
+              src="/videos/gifpod.mp4?v=lite"
               poster="/images/ultrasonic-tech.webp"
               className="relative mt-6 aspect-[4/3] rounded-[1.25rem] shadow-soft sm:mt-8 sm:rounded-[1.4rem]"
             />

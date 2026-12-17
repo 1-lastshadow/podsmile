@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { IconCheck } from "@/components/icons";
 import { ProductStage } from "@/components/product-stage";
 import { Reveal } from "@/components/reveal";
-import { VideoSlot } from "@/components/video-slot";
 import { useI18n } from "@/lib/i18n";
 
 type Props = {
@@ -148,13 +147,6 @@ export function CleansShowcase({ items, productSrc = "/images/pod-white.webp" }:
           </ul>
         </Reveal>
 
-        <Reveal delay={200}>
-          <VideoSlot
-            slot={4}
-            className="mt-8 w-full shadow-lift sm:mt-10 sm:rounded-[1.6rem]"
-            label={locale === "ar" ? "فيديو المنتج" : "Product video"}
-          />
-        </Reveal>
       </div>
     </section>
   );
